@@ -153,11 +153,11 @@ body.shake #layout{animation:shakeOnce .7s ease}
   box-shadow:var(--shadow-card),0 0 0 1px rgba(0,0,0,.4);
 }
 .banner::after{content:''; position:absolute; inset:7px; border:1px solid rgba(240,198,109,.28); border-radius:14px; pointer-events:none; z-index:3}
-.banner img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.92; animation:bannerDrift 14s ease-out both}
+.banner img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; animation:bannerDrift 14s ease-out both}
 @keyframes bannerDrift{from{transform:scale(1.07)}to{transform:scale(1)}}
 .banner .shade{position:absolute; inset:0; z-index:1;
-  background:linear-gradient(90deg,rgba(4,9,18,.92) 0%,rgba(4,9,18,.72) 42%,rgba(4,9,18,.18) 72%,rgba(4,9,18,.05) 100%),
-             linear-gradient(0deg,rgba(4,9,18,.88),transparent 58%)}
+  background:linear-gradient(90deg,rgba(4,9,18,.92) 0%,rgba(4,9,18,.72) 42%,rgba(4,9,18,.10) 72%,rgba(4,9,18,0) 100%),
+             linear-gradient(0deg,rgba(4,9,18,.72),transparent 52%)}
 .banner .btext{position:relative; z-index:2; padding:24px 30px; max-width:76%}
 .banner h2{
   font-family:var(--display); font-size:clamp(34px,3.5vw,54px); line-height:1.06; letter-spacing:.02em;
@@ -641,7 +641,7 @@ table.grades tr:hover td{background:rgba(30,58,92,.6)}
     <p>In Kazakhstan there are <b>fewer than 200</b> snow leopards left. One Keeper alone cannot protect them. Together — we can. Nobody wins alone.</p>
   </div>
   <div class="banner">
-    <img class="bg" src="img/snow-leopard.jpg" alt="" onerror="this.style.display='none'" style="object-position:center">
+    <img class="bg" src="img/snow-leopard.jpg" alt="" onerror="this.style.display='none'" style="object-position:72% center">
     <div class="shade"></div>
     <div class="btext">
       <div class="eyebrow">Prologue</div>
@@ -815,7 +815,7 @@ table.grades tr:hover td{background:rgba(30,58,92,.6)}
 <!-- ============ STAGE 8 · EPILOGUE ============ -->
 <section class="stage" id="stage-epilogue">
   <div class="banner">
-    <img class="bg" src="img/snow-leopard.jpg" alt="" onerror="this.style.display='none'" style="object-position:center">
+    <img class="bg" src="img/snow-leopard.jpg" alt="" onerror="this.style.display='none'" style="object-position:72% center">
     <div class="shade"></div>
     <div class="btext">
       <div class="eyebrow">Epilogue</div>
