@@ -575,6 +575,88 @@ table.grades tr:hover td{background:rgba(30,58,92,.6)}
 .boy-line{font-family:var(--serif); font-size:clamp(34px,3.6vw,54px); color:var(--gold2); text-align:center; padding:27px 10px; text-shadow:0 0 38px rgba(240,198,109,.55)}
 .boy-img{display:block; width:min(920px,100%); height:auto; margin:4px auto 6px; border-radius:15px; border:1px solid var(--line); box-shadow:0 22px 54px rgba(0,0,0,.65)}
 
+
+/* ---------- layout hardening: no crushed boxes, no spill (12 Dec) ---------- */
+header,#stageRail{flex-shrink:0}
+#mainCol{min-width:0}
+img{max-width:100%}
+.card,.q-card,.banner .btext,.check-row,.lb-row,table.grades td{overflow-wrap:break-word}
+.lb-row>*{min-width:0}
+table.grades td,table.grades th{overflow-wrap:anywhere}
+
+/* party rail: children never squash — rail scrolls instead; D20 sticks on top */
+#partyRail>*{flex-shrink:0}
+#partyCards>*{flex-shrink:0}
+#partyRail{gap:10px}
+#partyCards{gap:10px}
+.d20-box{position:sticky; top:-16px; z-index:6; padding:12px 10px 11px}
+.d20-box .d20-num{font-size:60px}
+.d20-box .d20-lab{margin-top:4px}
+.d20-box .d20-who{font-size:17px; min-height:24px; margin-top:5px}
+.party-card{padding:11px 14px}
+.party-head{margin-bottom:6px}
+.party-name{font-size:20px; min-width:0; overflow-wrap:break-word}
+.mini-row{margin:3px 0}
+.item-row{margin:7px 0 2px}
+.item-btn{padding:6px 4px; min-width:0}
+.member{padding:2.5px 5px; font-size:17px}
+.member .mname{min-width:0; overflow-wrap:break-word}
+
+/* guild check: name + 3 chips wrap gracefully, nothing spills */
+.check-grid{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.check-row{flex-wrap:wrap}
+.check-row .who{flex:1 1 110px; min-width:0; overflow-wrap:break-word}
+.check-row .who .pty{overflow-wrap:break-word}
+.state-chip{flex:0 0 auto; padding:6px 11px; font-size:13.5px; white-space:nowrap}
+
+/* projector / smaller board widths */
+@media(max-width:1400px){
+  header{flex-wrap:nowrap; gap:12px; padding:9px 16px 8px}
+  .head-left{min-width:0}
+  .eyebrow{display:none}
+  h1{font-size:24px; white-space:nowrap}
+  h1 .ch{display:inline; font-size:.52em; margin:0 12px 0 0; letter-spacing:.34em}
+  .head-right{flex-wrap:nowrap; gap:7px}
+  .pill{padding:7px 11px; font-size:14px; white-space:nowrap}
+  .pill.small{padding:6px 9px; font-size:12.5px}
+  #noisePill{gap:7px}
+  #noisePill .track{width:54px}
+  #stageTimer{font-size:30px; min-width:112px; padding:2px 12px}
+  #stageRail{flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:8px 14px}
+  .stage-btn{padding:7px 10px; font-size:14.5px; gap:6px; white-space:nowrap; flex:0 0 auto}
+  .stage-btn .mins{font-size:11px; padding:0 6px}
+  .stage-btn .tick{width:18px; height:18px; font-size:11px}
+  #layout{grid-template-columns:minmax(0,1fr) 284px}
+  #mainCol{padding:16px 20px 24px}
+  .battle-top{grid-template-columns:300px minmax(0,1fr); gap:14px}
+  .boss-stage{height:300px}
+  .boss-card .boss-name{font-size:26px}
+  .q-card{padding:19px 21px}
+  .q-text{font-size:26px; margin:7px 0 15px}
+  .tiles{gap:11px}
+  .tile{padding:16px 19px; font-size:19px; min-height:68px}
+  .score-btn{min-width:138px; padding:14px 10px; font-size:19px}
+  .fact-file{grid-template-columns:280px minmax(0,1fr); gap:18px}
+  .fact-file img{height:320px}
+  table.grades{font-size:17px}
+  .member{font-size:16px}
+  .party-name{font-size:18.5px}
+  .d20-box .d20-num{font-size:52px}
+}
+@media(max-width:1280px){
+  header{gap:9px; padding:8px 12px 7px}
+  h1{font-size:20.5px}
+  .head-right{gap:6px}
+  .pill{padding:6px 9px; font-size:13px}
+  .pill.small{padding:5px 8px; font-size:12px}
+  #noisePill .track{width:42px}
+  #stageTimer{font-size:26px; min-width:100px; padding:2px 10px}
+  .stage-btn{padding:6px 8px; font-size:13.5px}
+  .battle-top{grid-template-columns:282px minmax(0,1fr)}
+  .boss-stage{height:282px}
+  .tile{font-size:18px; padding:14px 16px}
+}
+
 @media (prefers-reduced-motion: reduce){
   .stage,.banner img.bg,.boss-stage .boss-img,.boss-stage::before,.d20-box.rolling .d20-num{animation:none !important}
   .boss-card.summon-in .boss-img,.boss-card.recoil .boss-img,.boss-card.lunge .boss-img,
