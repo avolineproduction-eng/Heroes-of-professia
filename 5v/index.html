@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 13 · Ghost of the Mountains · Heroes of Professia · 5 V</title>
+<style>
+:root{
+  --bg:#060b16; --bg2:#0a1424; --panel:#0e1c33; --panel2:#12263f; --panel3:#16304f;
+  --gold:#d9a441; --gold2:#f0c66d; --cream:#f2e9d8; --cream2:#e6d9bd;
+  --cyan:#7fd4e6; --cyan2:#a8e6f2; --silver:#c9d6e3; --muted:#93a7bd;
+  --red:#e05252; --green:#3fae6a; --amber:#e0a32e; --purple:#9b6dd6;
+  --line:rgba(217,164,65,.35); --line2:rgba(127,212,230,.28);
+  --serif:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+  --sans:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --mono:'Consolas','SF Mono','Roboto Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans); color:var(--cream); background:var(--bg);
+  background-image:linear-gradient(rgba(6,11,22,.86),rgba(6,11,22,.93)),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop');
+  background-size:cover; background-position:center 30%; background-attachment:fixed;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#snow{position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.55}
+button{font-family:inherit; cursor:pointer; color:inherit; background:none; border:none}
+button:disabled{opacity:.38; cursor:default}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#24405f;border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- header ---------- */
+header{
+  display:flex; align-items:center; gap:18px; padding:10px 22px 8px;
+  background:linear-gradient(180deg,rgba(10,20,36,.96),rgba(10,20,36,.82));
+  border-bottom:1px solid var(--line); z-index:20; flex-wrap:wrap;
+}
+.head-left{min-width:340px}
+.eyebrow{font-size:13px; letter-spacing:.28em; color:var(--cyan); font-weight:700; text-transform:uppercase}
+h1{font-family:var(--serif); font-size:clamp(26px,2.6vw,40px); color:var(--gold2); line-height:1.08; font-weight:700; text-shadow:0 2px 14px rgba(0,0,0,.7)}
+h1 .ch{color:var(--silver); font-size:.62em; letter-spacing:.14em; text-transform:uppercase; display:block}
+.head-right{margin-left:auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.pill{
+  border:1px solid var(--line2); background:rgba(18,38,63,.85); color:var(--cream);
+  border-radius:999px; padding:9px 16px; font-size:16px; font-weight:600; transition:all .15s;
+}
+.pill:hover{border-color:var(--gold); color:var(--gold2)}
+.pill.gold{background:linear-gradient(180deg,#e8b95a,#c98f2e); color:#241703; border-color:#f0c66d}
+.pill.gold:hover{filter:brightness(1.08); color:#241703}
+.pill.small{padding:7px 12px; font-size:14px}
+#noisePill{display:flex; align-items:center; gap:9px; border-color:rgba(224,82,82,.45)}
+#noisePill .track{width:86px; height:9px; background:#1b2c47; border-radius:6px; overflow:hidden; border:1px solid rgba(255,255,255,.14)}
+#noisePill .fill{height:100%; width:0%; background:linear-gradient(90deg,#7fd4e6,#e0a32e,#e05252); transition:width .3s}
+#noisePill.danger{animation:pulseRed 1s infinite}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 0 rgba(224,82,82,0)}50%{box-shadow:0 0 18px rgba(224,82,82,.75)}}
+#stageTimer{
+  font-family:var(--mono); font-size:clamp(30px,3vw,44px); font-weight:700; color:var(--cyan2);
+  background:rgba(10,26,44,.9); border:1px solid var(--line2); border-radius:14px; padding:2px 18px;
+  text-shadow:0 0 16px rgba(127,212,230,.55); min-width:150px; text-align:center;
+}
+#stageTimer.low{color:#ffb3b3; border-color:var(--red); animation:pulseRed 1s infinite}
+
+/* ---------- stage rail ---------- */
+#stageRail{
+  display:flex; gap:6px; padding:8px 22px; z-index:20; flex-wrap:wrap;
+  background:rgba(8,16,30,.88); border-bottom:1px solid rgba(127,212,230,.16);
+}
+.stage-btn{
+  display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:10px;
+  border:1px solid transparent; color:var(--muted); font-size:16px; font-weight:600; transition:all .15s;
+}
+.stage-btn .mins{font-size:12.5px; color:var(--cyan); border:1px solid var(--line2); padding:1px 7px; border-radius:999px}
+.stage-btn:hover{color:var(--cream); background:rgba(22,48,79,.7)}
+.stage-btn.active{color:#241703; background:linear-gradient(180deg,#e8b95a,#c98f2e); border-color:#f0c66d}
+.stage-btn.active .mins{color:#5a3c08; border-color:rgba(90,60,8,.5)}
+.stage-btn .tick{color:var(--green); font-weight:900; display:none}
+.stage-btn.visited .tick{display:inline}
+.stage-btn.active .tick{color:#2c5a1e}
+
+/* ---------- layout ---------- */
+#layout{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 348px; min-height:0; z-index:10}
+#mainCol{overflow-y:auto; padding:18px 26px 26px; scroll-behavior:smooth}
+#partyRail{
+  overflow-y:auto; padding:16px 14px 20px; background:rgba(7,13,25,.82);
+  border-left:1px solid var(--line); display:flex; flex-direction:column; gap:12px;
+}
+.stage{display:none; animation:stageIn .45s ease}
+.stage.on{display:block}
+@keyframes stageIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+body.shake #layout{animation:shakeOnce .7s ease}
+@keyframes shakeOnce{0%,100%{transform:none}12%{transform:translate(-9px,3px)}25%{transform:translate(8px,-4px)}38%{transform:translate(-7px,-3px)}52%{transform:translate(6px,3px)}66%{transform:translate(-4px,2px)}82%{transform:translate(3px,-1px)}}
+
+/* ---------- banners & cards ---------- */
+.banner{
+  position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line);
+  min-height:210px; display:flex; align-items:flex-end; margin-bottom:18px;
+  background:linear-gradient(160deg,#12314d,#0a1a30 70%);
+}
+.banner img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.85}
+.banner .shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,10,20,.88) 0%,rgba(5,10,20,.55) 55%,rgba(5,10,20,.12) 100%),linear-gradient(0deg,rgba(5,10,20,.85),transparent 55%)}
+.banner .btext{position:relative; padding:22px 28px; max-width:78%}
+.banner h2{font-family:var(--serif); font-size:clamp(32px,3.4vw,52px); color:var(--gold2); line-height:1.05; text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.banner p{font-size:clamp(17px,1.5vw,22px); color:var(--cream); margin-top:8px; line-height:1.45; text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.date-banner{
+  text-align:center; font-family:var(--serif); letter-spacing:.34em; color:var(--silver);
+  font-size:clamp(16px,1.6vw,23px); text-transform:uppercase; padding:12px 10px 4px;
+}
+.value-banner{
+  text-align:center; border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin:14px 0;
+  background:linear-gradient(180deg,rgba(30,48,20,.55),rgba(14,28,51,.9));
+}
+.value-banner .vb1{letter-spacing:.4em; color:var(--gold2); font-weight:800; font-size:clamp(17px,1.7vw,24px)}
+.value-banner .vb2{font-family:var(--serif); font-size:clamp(26px,2.8vw,42px); color:var(--cream); margin-top:4px}
+.value-banner p{color:var(--silver); font-size:clamp(16px,1.4vw,20px); margin-top:8px; line-height:1.5}
+.card{
+  background:linear-gradient(180deg,rgba(18,38,63,.94),rgba(12,26,46,.94));
+  border:1px solid var(--line2); border-radius:16px; padding:20px 24px; margin-bottom:16px;
+}
+.card.goldline{border-color:var(--line)}
+.card h3{font-family:var(--serif); color:var(--gold2); font-size:clamp(22px,2vw,30px); margin-bottom:10px}
+.card p,.card li{font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:var(--cream)}
+.card .small{font-size:15.5px; color:var(--muted)}
+.parchment{
+  background:linear-gradient(180deg,#f4ead2,#e9dbba); color:#2c2110; border-radius:14px;
+  padding:20px 26px; border:1px solid #c9ae72; box-shadow:inset 0 0 40px rgba(160,120,50,.25);
+}
+.parchment h3{color:#6d4c10}
+.parchment p{color:#2c2110; font-family:var(--serif); font-size:clamp(19px,1.7vw,25px); line-height:1.55}
+.big-num{font-family:var(--serif); font-size:clamp(64px,7vw,120px); color:var(--gold2); line-height:1; text-shadow:0 4px 30px rgba(217,164,65,.35)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media(max-width:1200px){.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.spacer{flex:1}
+.navrow{display:flex; justify-content:space-between; align-items:center; margin-top:20px}
+.navbtn{
+  width:64px; height:64px; border-radius:50%; font-size:30px; font-weight:900; color:#241703;
+  background:linear-gradient(180deg,#e8b95a,#c98f2e); border:2px solid #f0c66d; box-shadow:0 6px 22px rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center; transition:all .15s;
+}
+.navbtn:hover{filter:brightness(1.1); transform:scale(1.05)}
+.navlabel{font-size:15px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; font-weight:700}
+
+/* ---------- guild hall ---------- */
+.lb-row{
+  display:grid; grid-template-columns:52px 1fr 150px 170px 110px; gap:14px; align-items:center;
+  padding:9px 14px; border-radius:12px; background:rgba(14,28,51,.75); border:1px solid rgba(127,212,230,.14); margin-bottom:7px;
+}
+.lb-row .rank{font-family:var(--serif); font-size:24px; color:var(--gold2); text-align:center}
+.lb-row .nm{font-size:21px; font-weight:700}
+.lb-row .xpnum{font-family:var(--mono); font-size:19px; color:var(--cyan2); text-align:right}
+.lb-row .lvl{font-size:16px; color:var(--silver)}
+.chip{display:inline-block; padding:3px 11px; border-radius:999px; font-size:13.5px; font-weight:800; letter-spacing:.05em; color:#0a1424}
+.bar{height:12px; background:#16283f; border-radius:7px; overflow:hidden; border:1px solid rgba(255,255,255,.12)}
+.bar>i{display:block; height:100%; border-radius:7px; transition:width .5s ease}
+.bar.xp>i{background:linear-gradient(90deg,#b9822c,#f0c66d)}
+.bar.hp>i{background:linear-gradient(90deg,#a83232,#e05252)}
+.counter-box{text-align:center; padding:16px; border-radius:16px; border:1px solid var(--line); background:rgba(14,28,51,.9)}
+.counter-box .cb-num{font-family:var(--serif); font-size:56px; color:var(--gold2); line-height:1}
+.counter-box .cb-lab{letter-spacing:.26em; font-size:13px; color:var(--muted); text-transform:uppercase; font-weight:700; margin-top:6px}
+
+/* ---------- guild check chips ---------- */
+.check-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px}
+.check-row{display:flex; align-items:center; gap:8px; background:rgba(14,28,51,.8); border:1px solid rgba(127,212,230,.16); border-radius:12px; padding:8px 12px}
+.check-row .who{flex:1; font-size:18px; font-weight:700}
+.check-row .who .pty{display:block; font-size:12.5px; color:var(--muted); font-weight:600; letter-spacing:.06em}
+.state-chip{padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.22); font-size:14px; font-weight:700; color:var(--muted); transition:all .15s}
+.state-chip:hover{color:var(--cream)}
+.state-chip.sel-blessed{background:#1e4d2e; border-color:var(--green); color:#b9f0cd}
+.state-chip.sel-cursed{background:#4d1e2e; border-color:#c24d7a; color:#ffc4d8}
+.state-chip.sel-absent{background:#2c3646; border-color:#7b8aa0; color:#d4dee9}
+
+/* ---------- vocab ---------- */
+.tabs{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap}
+.tab{padding:10px 20px; border-radius:12px 12px 0 0; border:1px solid var(--line2); border-bottom:none; color:var(--muted); font-size:18px; font-weight:700; background:rgba(10,20,36,.7)}
+.tab.on{color:var(--gold2); background:rgba(18,38,63,.97); border-color:var(--line)}
+.word-chips{display:flex; flex-wrap:wrap; gap:9px}
+.word-chip{
+  padding:10px 18px; border-radius:999px; font-size:19px; font-weight:700; color:var(--cream);
+  background:linear-gradient(180deg,#1a3a5c,#122a47); border:1px solid var(--line2); transition:all .15s;
+}
+.word-chip:hover{border-color:var(--gold); transform:translateY(-1px)}
+.word-chip.on{background:linear-gradient(180deg,#e8b95a,#c98f2e); color:#241703; border-color:#f0c66d}
+.word-chip.seen{border-color:rgba(63,174,106,.65)}
+.def-card{margin-top:16px; border-left:5px solid var(--gold); background:rgba(10,22,40,.85); border-radius:0 14px 14px 0; padding:16px 22px; min-height:104px}
+.def-card .dw{font-family:var(--serif); font-size:32px; color:var(--gold2)}
+.def-card .dd{font-size:21px; margin-top:4px; line-height:1.5}
+.def-card .de{font-size:19px; color:var(--cyan2); font-style:italic; margin-top:6px}
+.reading{font-size:clamp(20px,1.8vw,26px); line-height:1.65; color:var(--cream)}
+.reading p{margin-bottom:14px; font-size:inherit}
+.reading b{color:var(--gold2)}
+.animal-tabs{display:flex; gap:10px; margin-bottom:14px}
+.part-chips{display:flex; flex-wrap:wrap; gap:9px; margin:12px 0}
+.statue-wrap{display:flex; gap:20px; align-items:center}
+.statue-wrap .statue-img{flex:0 0 auto; width:196px; aspect-ratio:3/4; object-fit:cover; object-position:top center; border-radius:14px; border:1px solid var(--line2)}
+.describe-card{text-align:center}
+.describe-card img{width:100%; height:230px; object-fit:cover; border-radius:12px; border:1px solid var(--line2)}
+.describe-card h4{font-family:var(--serif); font-size:26px; color:var(--gold2); margin:12px 0 8px}
+.gap-line{font-size:20px; margin:7px 0; color:var(--cream)}
+.gap{display:inline-block; min-width:92px; padding:2px 12px; margin:0 4px; border-radius:8px; border:1.5px dashed var(--cyan); color:var(--cyan2); font-weight:800; cursor:pointer; transition:all .2s; background:rgba(127,212,230,.07)}
+.gap:hover{background:rgba(127,212,230,.18)}
+.gap.revealed{border-style:solid; border-color:var(--gold); color:var(--gold2); background:rgba(217,164,65,.14)}
+
+/* ---------- battle ---------- */
+.battle-top{display:grid; grid-template-columns:400px 1fr; gap:18px; align-items:start}
+@media(max-width:1350px){.battle-top{grid-template-columns:330px 1fr}}
+.boss-card{
+  text-align:center; border:1px solid rgba(155,109,214,.5); border-radius:18px; padding:18px 16px 16px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(70,45,120,.5),rgba(10,18,34,.96) 70%);
+  position:relative; overflow:hidden;
+}
+.boss-card .boss-name{font-family:var(--serif); font-size:30px; color:#d9c2ff; letter-spacing:.04em}
+.boss-card .boss-sub{color:var(--muted); font-size:15px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin-top:2px}
+.boss-stage{position:relative; height:348px; display:flex; align-items:center; justify-content:center}
+.boss-stage .boss-img{height:100%; max-width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top center; border-radius:14px; border:1px solid rgba(201,168,255,.45); box-shadow:0 14px 30px rgba(0,0,0,.75)}
+.boss-card.hit-flash{animation:bossHit .45s ease}
+@keyframes bossHit{0%{box-shadow:inset 0 0 0 rgba(255,220,120,0)}30%{box-shadow:inset 0 0 90px rgba(255,210,90,.75)}100%{box-shadow:inset 0 0 0 rgba(255,220,120,0)}}
+.boss-card .slash{position:absolute; inset:0; pointer-events:none; opacity:0}
+.boss-card .slash::before,.boss-card .slash::after{
+  content:''; position:absolute; left:8%; top:46%; width:84%; height:7px; border-radius:4px;
+  background:linear-gradient(90deg,transparent,#fff6d8,#f0c66d,transparent); transform:rotate(-24deg);
+}
+.boss-card .slash::after{transform:rotate(19deg); top:56%}
+.boss-card.slashed .slash{animation:slashAnim .5s ease}
+@keyframes slashAnim{0%{opacity:0; transform:scale(.7)}35%{opacity:1}100%{opacity:0; transform:scale(1.12)}}
+.boss-hpwrap{margin-top:8px}
+.boss-hpwrap .bar{height:18px}
+.boss-hpwrap .bar>i{background:linear-gradient(90deg,#6d3fb8,#b388ff)}
+.boss-hp-num{font-family:var(--mono); color:#d9c2ff; font-size:17px; margin-top:5px}
+.listen-line{min-height:30px; font-family:var(--serif); font-style:italic; font-size:21px; color:#e4d4ff; margin-top:10px}
+.summon-zone{text-align:center; padding:34px 20px}
+.summon-zone p{font-size:21px; color:var(--silver); margin-bottom:20px; line-height:1.55}
+.big-summon{
+  font-family:var(--serif); font-size:30px; font-weight:800; letter-spacing:.06em; color:#241703;
+  background:linear-gradient(180deg,#f0c66d,#c98f2e); border:2px solid #ffe1a0; border-radius:999px;
+  padding:18px 52px; box-shadow:0 10px 34px rgba(217,164,65,.4); transition:all .15s;
+}
+.big-summon:hover{filter:brightness(1.1); transform:scale(1.03)}
+.turn-pills{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.turn-pill{padding:9px 18px; border-radius:999px; font-size:18px; font-weight:800; border:1.5px solid var(--line2); background:rgba(14,28,51,.9)}
+.turn-pill b{color:var(--gold2)}
+.q-card{border:1px solid var(--line); border-radius:18px; padding:22px 26px; background:linear-gradient(180deg,rgba(18,38,63,.95),rgba(11,24,44,.95))}
+.q-eyebrow{letter-spacing:.26em; font-size:13px; color:var(--cyan); font-weight:800; text-transform:uppercase}
+.q-text{font-size:clamp(25px,2.3vw,34px); font-weight:700; line-height:1.35; margin:8px 0 18px; color:var(--cream)}
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.tile{
+  position:relative; padding:20px 24px; font-size:clamp(19px,1.7vw,24px); font-weight:700; text-align:left; color:var(--cream);
+  background:linear-gradient(150deg,rgba(64,130,165,.55),rgba(18,48,80,.9) 55%,rgba(12,32,58,.95));
+  clip-path:polygon(3% 0,97% 4%,100% 82%,94% 100%,4% 96%,0 18%);
+  transition:all .15s; min-height:78px; display:flex; align-items:center;
+}
+.tile:hover:not(:disabled){filter:brightness(1.25); transform:translateY(-2px)}
+.tile .tlet{font-family:var(--serif); color:var(--cyan2); margin-right:14px; font-size:1.05em}
+.tile.picked{background:linear-gradient(150deg,#e8b95a,#b9822c); color:#241703}
+.tile.picked .tlet{color:#5a3c08}
+.tile.correct{background:linear-gradient(150deg,#2e7d4f,#1c5636); color:#d9ffe6}
+.tile.wrongpick{background:linear-gradient(150deg,#8c2f2f,#5c1d1d); color:#ffd9d9}
+.tile.dim{opacity:.35}
+.hint-box{margin-top:14px; padding:13px 18px; border-radius:12px; border:1px dashed var(--amber); color:#ffd98a; font-size:19px; display:none; background:rgba(224,163,46,.08)}
+.hint-box.on{display:block}
+.score-row{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+.score-btn{flex:1; min-width:170px; padding:17px 14px; border-radius:14px; font-size:21px; font-weight:900; letter-spacing:.02em; transition:all .15s; border:2px solid transparent}
+.score-btn:hover:not(:disabled){filter:brightness(1.12); transform:translateY(-1px)}
+.score-btn.show{background:rgba(18,38,63,.9); border-color:var(--line2); color:var(--cyan2)}
+.score-btn.correct{background:linear-gradient(180deg,#46b96e,#2c7d47); color:#eafff1}
+.score-btn.help{background:linear-gradient(180deg,#a678e0,#6d3fb8); color:#f5efff; border-color:#c9a8ff}
+.score-btn.wrong{background:linear-gradient(180deg,#c94f4f,#93302f); color:#ffe9e9}
+.score-btn.next{background:linear-gradient(180deg,#e8b95a,#c98f2e); color:#241703; display:none}
+.q-timer-row{display:flex; align-items:center; gap:12px; margin-top:16px}
+.q-timer{font-family:var(--mono); font-size:34px; font-weight:700; color:var(--cyan2); min-width:96px}
+.q-timer.low{color:#ffb3b3}
+.battle-msg{min-height:34px; font-size:21px; font-weight:700; color:var(--gold2); margin-top:12px; text-align:center}
+
+/* ---------- party rail ---------- */
+.d20-box{
+  text-align:center; border:1px solid var(--line); border-radius:16px; padding:14px 12px 12px; cursor:pointer;
+  background:radial-gradient(ellipse at 50% 0%,rgba(217,164,65,.22),rgba(12,24,44,.95) 75%); transition:all .15s; user-select:none;
+}
+.d20-box:hover{border-color:var(--gold2)}
+.d20-box .d20-num{font-family:var(--serif); font-size:64px; line-height:1; color:var(--gold2); text-shadow:0 4px 24px rgba(217,164,65,.45)}
+.d20-box .d20-lab{letter-spacing:.3em; font-size:13px; color:var(--muted); font-weight:800; text-transform:uppercase; margin-top:5px}
+.d20-box .d20-who{font-size:18px; font-weight:800; color:var(--cream); min-height:26px; margin-top:6px}
+.d20-box.rolling .d20-num{animation:diceShake .12s infinite}
+@keyframes diceShake{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(2px,-2px) rotate(3deg)}100%{transform:translate(-2px,1px) rotate(-3deg)}}
+.d20-box.nat20{box-shadow:0 0 34px rgba(240,198,109,.8); border-color:var(--gold2)}
+.d20-box.nat1{box-shadow:0 0 34px rgba(224,82,82,.8); border-color:var(--red)}
+.party-card{
+  border:1px solid rgba(127,212,230,.2); border-left:7px solid #888; border-radius:14px; padding:12px 14px;
+  background:linear-gradient(180deg,rgba(16,32,56,.96),rgba(11,22,42,.96)); position:relative; transition:all .2s;
+}
+.party-card.turn{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(217,164,65,.35)}
+.party-card.flash-red{animation:flashRed .6s ease}
+.party-card.flash-blue{animation:flashBlue .6s ease}
+@keyframes flashRed{0%{box-shadow:inset 0 0 0 rgba(224,82,82,0)}35%{box-shadow:inset 0 0 70px rgba(224,82,82,.8)}100%{box-shadow:inset 0 0 0 rgba(224,82,82,0)}}
+@keyframes flashBlue{0%{box-shadow:inset 0 0 0 rgba(127,212,230,0)}35%{box-shadow:inset 0 0 70px rgba(127,212,230,.85)}100%{box-shadow:inset 0 0 0 rgba(127,212,230,0)}}
+.party-head{display:flex; align-items:center; gap:9px; margin-bottom:8px}
+.party-name{font-family:var(--serif); font-size:21px; font-weight:800; flex:1}
+.shield-badge{display:none; align-items:center; gap:5px; color:var(--cyan2); font-weight:900; font-size:14px; letter-spacing:.08em}
+.shield-badge.on{display:flex}
+.mini-row{display:flex; align-items:center; gap:8px; margin:5px 0; font-size:13.5px; font-weight:800; letter-spacing:.1em; color:var(--muted)}
+.mini-row .bar{flex:1; height:10px}
+.mini-row .val{font-family:var(--mono); color:var(--cream); font-size:14.5px; min-width:52px; text-align:right}
+.streak-pips{display:flex; gap:5px}
+.pip{width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,.3); background:transparent}
+.pip.on{background:var(--gold2); border-color:var(--gold2); box-shadow:0 0 10px rgba(240,198,109,.8)}
+.item-row{display:flex; gap:8px; margin:9px 0 4px}
+.item-btn{flex:1; padding:8px 6px; border-radius:10px; border:1px solid var(--line2); font-size:15px; font-weight:800; color:var(--cyan2); background:rgba(18,38,63,.8); transition:all .15s}
+.item-btn:hover:not(:disabled){border-color:var(--gold); color:var(--gold2)}
+.member{display:flex; align-items:baseline; gap:7px; padding:3.5px 4px; font-size:17.5px; border-radius:7px}
+.member .mname{flex:1; font-weight:600}
+.member sup{color:var(--gold2); font-weight:900; font-size:13px}
+.member .mtitle{font-size:12px; color:var(--muted); letter-spacing:.05em}
+.member.speaker{background:rgba(217,164,65,.2); outline:1px solid var(--gold)}
+.member.cursed .mname{color:#e8a4c0}
+.member.cursed .mname::after{content:' · CURSED'; font-size:11px; color:#c24d7a; font-weight:900; letter-spacing:.1em}
+.member.absent{opacity:.42}
+.member.absent .mname{text-decoration:line-through}
+.member .diary{color:#ffb3b3; font-size:11.5px; font-weight:900; letter-spacing:.08em}
+
+/* ---------- solidarity / quill / epilogue ---------- */
+.solid-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.solid-card{border:1px solid var(--line2); border-left:7px solid #888; border-radius:16px; padding:18px 20px; background:rgba(14,28,51,.92)}
+.solid-card h4{font-family:var(--serif); font-size:25px; margin-bottom:10px}
+.solid-card.done{border-color:var(--green); box-shadow:0 0 22px rgba(63,174,106,.3)}
+.fact-file{display:grid; grid-template-columns:340px 1fr; gap:22px; align-items:start}
+.fact-file img{width:100%; height:380px; object-fit:cover; border-radius:14px; border:1px solid var(--line2)}
+.ff-line{font-size:clamp(20px,1.8vw,26px); margin:11px 0; line-height:1.5}
+table.grades{width:100%; border-collapse:collapse; font-size:18.5px}
+table.grades th{text-align:left; color:var(--cyan); letter-spacing:.14em; font-size:13.5px; text-transform:uppercase; padding:9px 12px; border-bottom:2px solid var(--line)}
+table.grades td{padding:8px 12px; border-bottom:1px solid rgba(127,212,230,.13)}
+table.grades tr:hover td{background:rgba(22,48,79,.55)}
+.grade-num{font-family:var(--serif); font-size:24px; font-weight:900; color:var(--gold2)}
+.reward-line{display:flex; gap:12px; align-items:center; font-size:20px; padding:9px 0; border-bottom:1px dashed rgba(127,212,230,.2)}
+.reward-line .ok{color:var(--green); font-weight:900}
+.reward-line .no{color:var(--muted); font-weight:900}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(4,8,16,.93)}
+.overlay.on{display:flex}
+#quillOverlay{z-index:80; flex-direction:column; text-align:center; padding:30px;
+  background-image:linear-gradient(rgba(4,8,16,.9),rgba(4,8,16,.95)),url('https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover; background-position:center}
+#quillOverlay .q-title{font-family:var(--serif); font-size:clamp(38px,4.6vw,68px); color:var(--gold2); letter-spacing:.1em}
+#quillOverlay .q-sub{letter-spacing:.34em; color:var(--cyan); font-weight:800; font-size:clamp(15px,1.5vw,21px); margin-top:8px; text-transform:uppercase}
+#quillTimer{font-family:var(--mono); font-size:clamp(120px,17vw,240px); font-weight:700; color:var(--cream); line-height:1.05; text-shadow:0 0 60px rgba(127,212,230,.4)}
+#quillTimer.low{color:#ffb3b3}
+.quill-frame{max-width:900px; margin:6px auto 20px; text-align:left}
+.overlay-close{position:absolute; top:22px; right:28px; font-size:40px; color:var(--silver); width:60px; height:60px; border-radius:50%; border:1px solid var(--line2); background:rgba(14,28,51,.9)}
+.overlay-close:hover{color:#fff; border-color:var(--gold)}
+#noisePanel{z-index:85}
+#noisePanel .panel-box{width:min(920px,94vw); max-height:88vh; overflow-y:auto; background:linear-gradient(180deg,#10233f,#0b1a30); border:1px solid var(--line); border-radius:20px; padding:26px 30px}
+#wakeFlash{flex-direction:column; text-align:center; background:radial-gradient(ellipse at center,rgba(90,20,20,.88),rgba(4,8,16,.97) 75%); z-index:90}
+#wakeFlash h2{font-family:var(--serif); font-size:clamp(48px,6vw,92px); color:#ffb3b3; letter-spacing:.08em; text-shadow:0 0 50px rgba(224,82,82,.8)}
+#wakeFlash p{font-size:clamp(19px,2vw,26px); color:var(--cream); margin-top:14px; line-height:1.55; max-width:900px}
+.toast{
+  position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(30px); z-index:100;
+  background:linear-gradient(180deg,#1a3a5c,#10263f); border:1px solid var(--gold); color:var(--cream);
+  padding:15px 30px; border-radius:999px; font-size:20px; font-weight:700; opacity:0; pointer-events:none; transition:all .35s;
+  box-shadow:0 14px 44px rgba(0,0,0,.65); max-width:90vw; text-align:center;
+}
+.toast.on{opacity:1; transform:translateX(-50%)}
+.whisper{font-family:var(--serif); font-style:italic; color:#c9a8ff; text-shadow:0 0 22px rgba(155,109,214,.8)}
+.golden-glow{color:var(--gold2); text-shadow:0 0 26px rgba(240,198,109,.85)}
+.boy-line{font-family:var(--serif); font-size:clamp(34px,3.6vw,54px); color:var(--gold2); text-align:center; padding:26px 10px; text-shadow:0 0 34px rgba(240,198,109,.5)}
+.boy-img{display:block; width:min(920px,100%); height:auto; margin:4px auto 6px; border-radius:14px; border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <div class="head-left">
+    <div class="eyebrow">People and the World Around Us · 5 V · Heroes of Professia</div>
+    <h1><span class="ch">Chapter 13</span>Ghost of the Mountains</h1>
+  </div>
+  <div class="head-right">
+    <button class="pill" id="guildBtn" type="button">Guild</button>
+    <button class="pill" id="noisePill" type="button" title="Click: +1 noise">
+      <span id="noiseLabel">DRAGON SLEEPS · 0/10</span>
+      <span class="track"><span class="fill" id="noiseFill"></span></span>
+    </button>
+    <button class="pill small" id="noiseWhoBtn" type="button" title="Who was loud?">Who?</button>
+    <button class="pill" id="soundBtn" type="button">Sound: on</button>
+    <button id="stageTimer" type="button" title="Stage timer — click to start / pause">3:00</button>
+    <button class="pill small" id="resetStageBtn" type="button">Reset stage</button>
+    <button class="pill small" id="resetLessonBtn" type="button">Reset lesson</button>
+  </div>
+</header>
+
+<nav id="stageRail"></nav>
+
+<div id="layout">
+<main id="mainCol">
+
+<!-- ============ STAGE 1 · GUILD HALL ============ -->
+<section class="stage" id="stage-guild">
+  <div class="banner">
+    <img class="bg" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Heroes of Professia · Season 2</div>
+      <h2>The Guild Hall</h2>
+      <p>Keepers, the mountain is calling. First — honour to those who stand highest in the Guild.</p>
+    </div>
+  </div>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="counter-box"><div class="cb-num" id="wrathNum">13</div><div class="cb-lab">Dragon's Wrath</div></div>
+    <div class="counter-box"><div class="cb-num" id="wokenNum">0</div><div class="cb-lab">Times the Dragon Woke</div></div>
+    <div class="counter-box"><div class="cb-num" id="topNum">—</div><div class="cb-lab">Highest Keeper</div></div>
+  </div>
+  <div id="leaderboard"></div>
+  <div class="card" style="margin-top:16px">
+    <p class="small">Titles: <b>Novice</b> — levels 0–2 · <b>Squire</b> — 3–5 (one hint on a test) · <b>Knight</b> — 6–12 (one missed home task without a curse) · <b>Hero</b> — 13+ (+1 to the SOP, or choose your own party). 10 XP = 1 level. No Keeper gains more than 2 levels in one lesson.</p>
+  </div>
+</section>
+
+<!-- ============ STAGE 2 · PROLOGUE ============ -->
+<section class="stage" id="stage-prologue">
+  <div class="date-banner">Monday, the Fourteenth of December</div>
+  <div class="value-banner">
+    <div class="vb1">АДАЛ АЗАМАТ</div>
+    <div class="vb2">Value of December: Unity and Solidarity</div>
+    <p>In Kazakhstan there are <b>fewer than 200</b> snow leopards left. One Keeper alone cannot protect them. Together — we can. Nobody wins alone.</p>
+  </div>
+  <div class="banner">
+    <img class="bg" src="https://images.unsplash.com/photo-1639231554431-ebce02bdeacc?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'" style="object-position:center 22%">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Prologue</div>
+      <h2>Tracks in the Snow</h2>
+      <p>Night falls on Professia Mountain. In the snow — tracks: big, soft and round. The Keepers follow them to a high cave. Two pale eyes watch from the dark. The Ghost of the Mountains is real... and she is guarding something. Behind her, a <span class="golden-glow">small golden glow</span>. And on the wind, a whisper, thin as ice: <span class="whisper">"Bring me the gold pieces..."</span></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="parchment">
+      <h3>The Keepers' Oath</h3>
+      <p>We are the Keepers of Professia.<br>We stand together. We protect the weak.<br>We speak the truth.<br><b>No Keeper stands alone.</b></p>
+    </div>
+    <div class="card goldline">
+      <h3>Ex. 1, p. 86 — Three Questions</h3>
+      <p>What do you know about this animal? What would you like to know about it?</p>
+      <p style="margin-top:8px"><b>Write three questions in your notebooks.</b> The Ghost's story will answer them.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Guild Check: Your Home Task</h3>
+    <p class="small" style="margin-bottom:12px">Blessed — home task done. Cursed — no home task: <b>−2 points, maximum grade 8 today</b>. Absent — not with us today.</p>
+    <div class="check-grid" id="checkGrid"></div>
+  </div>
+</section>
+
+<!-- ============ STAGE 3 · WORDS ============ -->
+<section class="stage" id="stage-words">
+  <div class="banner" style="min-height:170px">
+    <img class="bg" src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?q=80&w=1600&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Vocabulary · Reading 7a · pp. 86–87</div>
+      <h2>Words of the Mountains</h2>
+      <p>To pass the Ghost, a Keeper must know her words.</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" type="button" data-tab="words">Check These Words</button>
+    <button class="tab" type="button" data-tab="text">The Ghost's Story</button>
+    <button class="tab" type="button" data-tab="parts">Parts of Animals</button>
+  </div>
+
+  <div class="tabpane" id="pane-words">
+    <div class="card">
+      <div class="word-chips" id="wordChips"></div>
+      <div class="def-card" id="defCard">
+        <div class="dw">Check these words</div>
+        <div class="dd">Tap a word, Keeper. Learn it well — the Frost Wraith is listening.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="pane-text" style="display:none">
+    <div class="card">
+      <h3>The Ghost of the Mountains</h3>
+      <div class="reading">
+        <p>A <b>ghost</b> lives <b>high up</b> in the <b>mountains</b> of central Asia. It <b>hides</b> in the <b>forests</b> and usually only <b>comes out</b> at night. People rarely see it, but it leaves <b>tracks</b> in the snow. This isn't a real ghost. This is the snow leopard, a big cat that they call the "ghost of the mountains".</p>
+        <p>The snow leopard has <b>thick fur</b> with black <b>spots</b> on its head, body and long <b>tail</b>. Its fur <b>protects</b> it from the freezing cold. It also has big <b>paws</b> to help it walk on the snow, and its spots help it hide from its <b>prey</b>.</p>
+        <p>Snow leopards eat <b>wild sheep</b> and <b>goats</b>. When they <b>attack</b> other animals, they can easily <b>jump</b> up to 50 feet. They are very strong and can <b>kill</b> animals that are three times bigger than them. Luckily for us, they rarely attack humans.</p>
+        <p>Sadly, the snow leopard is an <b>endangered species</b>. There are now only 4,080 to 6,590 of them in the world. In Kazakhstan, there are fewer than 200. Let's <b>hope</b> that the snow leopard <b>survives</b> and doesn't become a real ghost of the mountains.</p>
+      </div>
+      <p class="small">Did you know? Tai Lung, a snow leopard, is the villain of the film <i>Kung Fu Panda</i>. Our Ghost is no villain — she is a guardian.</p>
+    </div>
+  </div>
+
+  <div class="tabpane" id="pane-parts" style="display:none">
+    <div class="card">
+      <h3>Parts of Animals · Ex. 5, p. 87</h3>
+      <div class="animal-tabs" id="animalTabs"></div>
+      <div class="part-chips" id="partChips"></div>
+      <div class="def-card" style="min-height:76px">
+        <div class="dd" id="partSentence">Choose an animal, then tap its parts.</div>
+      </div>
+    </div>
+    <div class="card goldline">
+      <div class="statue-wrap">
+        <img class="statue-img" src="img/ice-golem-statue.jpg" alt="The ice statue">
+        <div>
+          <h3>The Ice Statue</h3>
+          <p>By the cave stands a statue of ice and stone. Look at it: <b>thick arms</b>, <b>sharp claws</b>, a <b>small head</b> and <b>big feet</b>. The Keepers laugh. Statues cannot move... can they?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGE 4 · BATTLE 1 ============ -->
+<section class="stage" id="stage-battle1">
+  <div class="banner" style="min-height:160px">
+    <img class="bg" src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?q=80&w=1600&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Battle 1 · Ex. 2–3, p. 86</div>
+      <h2>The Frost Wraith</h2>
+      <p>The whisper sends its servant through the pines. It wants the golden glow. Drive it back with the Ghost's story!</p>
+    </div>
+  </div>
+  <div id="battle1Area"></div>
+</section>
+
+<!-- ============ STAGE 5 · SOLIDARITY ============ -->
+<section class="stage" id="stage-solidarity">
+  <div class="value-banner">
+    <div class="vb1">АДАЛ АЗАМАТ · UNITY AND SOLIDARITY</div>
+    <div class="vb2">Nobody Wins Alone</div>
+    <p><b>Ex. 4, p. 87.</b> Write <b>three facts</b> you remember from the Ghost's story. Tell your partner. Then <b>give one fact to another party</b> — a gift, not a trade. A party with no fact? Help them. That is solidarity.</p>
+  </div>
+  <div class="solid-grid" id="solidGrid"></div>
+  <div class="card" style="text-align:center">
+    <p id="solidMsg">When every party has given a fact, the Ghost bows her head to the Keepers.</p>
+  </div>
+</section>
+
+<!-- ============ STAGE 6 · BATTLE 2 ============ -->
+<section class="stage" id="stage-battle2">
+  <div class="banner" style="min-height:160px">
+    <img class="bg" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop" alt="" onerror="this.style.display='none'" style="object-position:center 65%">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Battle 2 · Ex. 6, p. 87</div>
+      <h2>The Ice Golem Wakes</h2>
+      <p>First, describe the animals of Professia. Then face what sleeps in the stone.</p>
+    </div>
+  </div>
+  <div class="grid3" id="describeGrid"></div>
+  <div class="card" style="text-align:center">
+    <p><b>Speaking game:</b> choose an animal in secret. Your partner asks: <i>"Has it got a long neck?"</i> — <i>"No, it hasn't."</i> — <i>"Has it got...?"</i></p>
+  </div>
+  <div id="battle2Area"></div>
+</section>
+
+<!-- ============ STAGE 7 · QUILL ============ -->
+<section class="stage" id="stage-quill">
+  <div class="banner" style="min-height:160px">
+    <img class="bg" src="https://images.unsplash.com/photo-1611689342806-0863700ce1e4?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'" style="object-position:center 30%">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Listening · Writing · Ex. 7–8, p. 87</div>
+      <h2>Quill Time</h2>
+      <p>A messenger from the sky: the bald eagle. Listen, complete its fact file — then write your own.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ex. 7 — Fact File: Bald Eagle</h3>
+    <div class="fact-file">
+      <img src="https://images.unsplash.com/photo-1611689342806-0863700ce1e4?q=80&w=900&auto=format&fit=crop" alt="Bald eagle" onerror="this.style.display='none'">
+      <div>
+        <div class="ff-line"><b>Name:</b> bald eagle</div>
+        <div class="ff-line"><b>Colour:</b> brown or <span class="gap" data-answer="white">1 ___</span></div>
+        <div class="ff-line"><b>Has got</b> a yellow <span class="gap" data-answer="beak">2 ___</span> and <span class="gap" data-answer="sharp">3 ___</span> claws</div>
+        <div class="ff-line"><b>Its</b> <span class="gap" data-answer="wings">4 ___</span> are around 2 m wide</div>
+        <div class="ff-line"><b>Flies up to</b> <span class="gap" data-answer="160">5 ___</span> km/h</div>
+        <div class="ff-line"><b>Eats:</b> <span class="gap" data-answer="fish">6 ___</span></div>
+        <div class="ff-line"><b>Lives for:</b> <span class="gap" data-answer="30">7 ___</span> years</div>
+        <div class="row" style="margin-top:14px">
+          <button class="pill" type="button" id="revealEagleBtn">Show answers</button>
+          <span class="small">Listen first. Write the answers in your notebooks.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card goldline" style="text-align:center">
+    <h3>Ex. 8 — Your Fact File</h3>
+    <p>Write a short fact file about an animal you like. Use the eagle's file as a model. <b>Everyone writes in the notebook.</b></p>
+    <div class="row" style="justify-content:center; margin-top:16px">
+      <button class="big-summon" type="button" id="openQuillBtn">Notebook — Quill Time</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGE 8 · EPILOGUE ============ -->
+<section class="stage" id="stage-epilogue">
+  <div class="banner">
+    <img class="bg" src="https://images.unsplash.com/photo-1639231554431-ebce02bdeacc?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'" style="object-position:center 18%">
+    <div class="shade"></div>
+    <div class="btext">
+      <div class="eyebrow">Epilogue</div>
+      <h2>The Ghost Steps Aside</h2>
+      <p>The wraith melts into the snow. The golem sleeps again — a statue once more. The Ghost looks at the Keepers... and steps aside. Behind her, a small golden dragon. The cold has made the whisper weak.</p>
+    </div>
+  </div>
+  <div class="card goldline">
+    <img class="boy-img" src="img/dragon-boy.jpg" alt="The golden dragon boy">
+    <div class="boy-line">"I am scared of my friend."</div>
+    <div class="row" style="justify-content:center">
+      <button class="pill" type="button" id="boyListenBtn">Listen</button>
+    </div>
+    <p style="text-align:center; margin-top:14px">Far below, under the ice, something <b>pink</b> moves in the dark river. And a boat with a <span class="golden-glow">golden key</span> is coming through the snow...</p>
+    <p style="text-align:center; margin-top:8px" class="small">Chapter 14 · Pink Dolphins — to be continued.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Rewards of the Mountain</h3>
+      <div id="rewardsBox"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="pill gold" type="button" id="applyRewardsBtn">Give the rewards</button>
+      </div>
+    </div>
+    <div class="card goldline">
+      <h3>Home Task</h3>
+      <p><b>Ex. 8, p. 87</b> — finish your fact file about an animal you like (5–6 sentences).</p>
+      <p style="margin-top:8px">Learn the words: <b>Check these words, p. 86</b>.</p>
+      <div class="row" style="margin-top:16px">
+        <button class="pill gold" type="button" id="saveGuildBtn">Save to Guild Hall</button>
+        <span class="small" id="saveNote"></span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Grades of the Lesson</h3>
+    <div id="gradesBox"></div>
+    <p class="small" style="margin-top:10px">Points → grade: 9–10 pts = 10 · 8 = 9 · 7 = 8 · 6 = 7 · 5 = 6. Cursed: −2 points, maximum grade 8.</p>
+  </div>
+</section>
+
+<div class="navrow">
+  <div class="row"><button class="navbtn" id="prevBtn" type="button" aria-label="Previous stage">&#8592;</button><span class="navlabel" id="prevLabel"></span></div>
+  <div class="row"><span class="navlabel" id="nextLabel"></span><button class="navbtn" id="nextBtn" type="button" aria-label="Next stage">&#8594;</button></div>
+</div>
+
+</main>
+
+<aside id="partyRail">
+  <div class="d20-box" id="d20Box" title="Roll to choose the speaker">
+    <div class="d20-num" id="d20Num">20</div>
+    <div class="d20-lab">Tap to roll · d20</div>
+    <div class="d20-who" id="d20Who">Speaker: roll the d20</div>
+  </div>
+  <div id="partyCards"></div>
+</aside>
+</div>
+
+<!-- ============ QUILL OVERLAY ============ -->
+<div class="overlay" id="quillOverlay">
+  <button class="overlay-close" id="quillCloseBtn" type="button" aria-label="Close">&#10005;</button>
+  <div class="q-title">QUILL TIME</div>
+  <div class="q-sub">Everyone writes in the notebook</div>
+  <div id="quillTimer">6:00</div>
+  <div class="parchment quill-frame">
+    <p><b>Name:</b> ______ &nbsp; <b>Colour:</b> ______ &nbsp; <b>Has got</b> ______ and ______.</p>
+    <p><b>It can</b> ______. &nbsp; <b>Eats:</b> ______. &nbsp; <b>Lives:</b> ______.</p>
+    <p class="small" style="font-family:var(--sans)">Write 5–6 sentences about an animal you like. Silent quills, Keepers.</p>
+  </div>
+  <div class="row" style="justify-content:center">
+    <button class="pill gold" type="button" id="quillStartBtn">Start</button>
+    <button class="pill" type="button" id="quillPlusBtn">+1 min</button>
+    <button class="pill" type="button" id="quillResetBtn">Reset time</button>
+    <button class="pill" type="button" id="quillCheckBtn">Time! Check notebooks</button>
+    <button class="pill" type="button" id="quillNoiseBtn">Dragon sleeps · 0/10</button>
+  </div>
+</div>
+
+<!-- ============ NOISE PANEL ============ -->
+<div class="overlay" id="noisePanel">
+  <div class="panel-box">
+    <div class="row"><h3 style="font-family:var(--serif); color:var(--gold2); font-size:30px">Who was loud?</h3><span class="spacer"></span>
+    <button class="pill small" type="button" id="noisePanelClose">Close</button></div>
+    <p class="small" style="margin:8px 0 14px">Tap a name: +1 noise for that Keeper and +1 for the dragon. At 10 the dragon wakes: every party −1 HP, the loudest in each party is written in the diary and loses 5 XP.</p>
+    <div class="check-grid" id="noiseGrid"></div>
+  </div>
+</div>
+
+<!-- ============ WAKE FLASH ============ -->
+<div class="overlay" id="wakeFlash">
+  <h2>THE DRAGON WAKES</h2>
+  <p id="wakeText"></p>
+  <div class="row" style="justify-content:center; margin-top:24px">
+    <button class="big-summon" type="button" id="wakeCloseBtn">We are quiet now</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ================= CONFIG · CLASS 5 V · SEED DATA FROM GUILD HALL ================= */
+const CONFIG = {
+  classLabel: '5 V',
+  chapter: 13,
+  wrathSeed: 13,
+  wokenSeed: 0,
+  parties: [
+    { name:'Red Dragons', color:'#d64545', members:[
+      {name:'Nelli', xp:92},{name:'Makar', xp:45},{name:'Samira', xp:91},{name:'Emil', xp:78} ]},
+    { name:'Silver Wolves', color:'#b8c4ce', members:[
+      {name:'Yerzhan', xp:71},{name:'Rumiya', xp:99},{name:'Emma', xp:72},{name:'Maksad', xp:89} ]},
+    { name:'Golden Owls', color:'#d9a441', members:[
+      {name:'Abdel', xp:65},{name:'Sanzhar', xp:50},{name:'Alamgir', xp:76},{name:'Nurtas', xp:78} ]},
+    { name:'Emerald Griffins', color:'#2fae7d', members:[
+      {name:'Omar', xp:32},{name:'Yelizaveta', xp:71},{name:'Artur', xp:77} ]}
+  ]
+};
+
+/* ================= LESSON DATA · EXCEL 5 · MODULE 7 · PP.86-87 ================= */
+const WORDS = [
+  {w:'ghost', d:'a spirit that people see but cannot touch', e:'They call the snow leopard a ghost because few people see one.'},
+  {w:'high up', d:'in a very high place', e:'The Ghost lives high up in the mountains.'},
+  {w:'mountains', d:'very high hills with snow on top', e:'The mountains of central Asia are cold and white.'},
+  {w:'hide', d:'to stay where nobody can see you', e:'Its spots help it hide from its prey.'},
+  {w:'forest', d:'a place with many trees', e:'It hides in the forests.'},
+  {w:'come out', d:'to leave a hiding place', e:'It usually only comes out at night.'},
+  {w:'tracks', d:'marks feet leave in snow or mud', e:'It leaves tracks in the snow.'},
+  {w:'thick', d:'not thin; with a lot of material', e:'Thick fur keeps it warm.'},
+  {w:'fur', d:'the soft hair on an animal', e:'Its fur protects it from the freezing cold.'},
+  {w:'spots', d:'small round marks of another colour', e:'Black spots on its head, body and tail.'},
+  {w:'tail', d:'the long part at the back of an animal', e:'A snow leopard has a very long tail.'},
+  {w:'protect', d:'to keep someone safe', e:'We must protect endangered animals.'},
+  {w:'prey', d:'an animal that another animal hunts and eats', e:'Wild sheep are the snow leopard\u2019s prey.'},
+  {w:'paws', d:'the feet of a cat, dog or bear', e:'Big paws help it walk on the snow.'},
+  {w:'wild', d:'living in nature, not with people', e:'There are lots of wild animals in the mountains.'},
+  {w:'sheep', d:'a farm animal with thick wool', e:'Snow leopards eat wild sheep.'},
+  {w:'goat', d:'an animal with horns that climbs rocks', e:'A goat can climb high rocks.'},
+  {w:'attack', d:'to jump on someone to hurt them', e:'They rarely attack humans.'},
+  {w:'jump', d:'to go up into the air with your legs', e:'It can jump up to 50 feet!'},
+  {w:'kill', d:'to make a living thing die', e:'It can kill animals three times bigger than it.'},
+  {w:'endangered species', d:'animals that may soon die out forever', e:'The snow leopard is an endangered species.'},
+  {w:'hope', d:'to want something good to happen', e:'I hope I see a snow leopard one day.'},
+  {w:'survive', d:'to stay alive in a dangerous place', e:'Let\u2019s hope the snow leopard survives.'}
+];
+
+const PARTS = [
+  {animal:'Trout', note:'a fish of cold rivers', parts:[
+    ['eyes','A trout has got big eyes.'],['tail','A trout has got a strong tail.'],
+    ['mouth','A trout has got a small mouth.'],['fin','A fin helps the trout swim.'],
+    ['scales','A trout has got shiny scales on its body.']]},
+  {animal:'Goat', note:'a climber of high rocks', parts:[
+    ['horns','A goat has got horns on its head.'],['ears','A goat has got long ears.'],
+    ['body','A goat has got a strong body.'],['legs','A goat has got thin legs for climbing.'],
+    ['hooves','Hooves help the goat stand on rocks.'],['fur','A goat has got thick fur.']]},
+  {animal:'Seagull', note:'a bird of the sea and sky', parts:[
+    ['head','A seagull has got a white head.'],['beak','A seagull has got a sharp beak.'],
+    ['wings','Wings help the seagull fly.'],['feathers','A seagull has got white and grey feathers.'],
+    ['tail','A seagull has got a short tail.']]}
+];
+
+const DESCRIBE = [
+  {name:'Parrot', img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?q=80&w=800&auto=format&fit=crop',
+   lines:[['a','sharp','beak'],['a','small','body'],['','sharp','claws'],['a','long','tail']]},
+  {name:'Bear', img:'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?q=80&w=800&auto=format&fit=crop',
+   lines:[['a','big','mouth'],['a','small','nose'],['','small','ears'],['','sharp','teeth'],['','thick','fur']]},
+  {name:'Giraffe', img:'https://images.unsplash.com/photo-1547721064-da6cfb341d50?q=80&w=800&auto=format&fit=crop',
+   lines:[['a','long','neck'],['a','thin','tail'],['a','small','head'],['','long','legs']]}
+];
+
+const BATTLES = [
+{ id:'battle1', areaId:'battle1Area', bossName:'Frost Wraith', bossSub:'Servant of the Whisper', hp:16, img:'img/frost-wraith.jpg',
+  line:'"The gold... bring me the gold..."',
+  summonText:'The pines go silent. Cold mist slides between the trees, and two pale eyes open in the dark. The Frost Wraith has come for the golden glow.',
+  summonBtn:'Summon the Frost Wraith',
+  questions:[
+    {tag:'Ex. 2 · Q1', q:'Where do snow leopards live?', a:0, hint:'Think of the first line of the story.',
+     o:['High up in the mountains of central Asia','In hot deserts','In the sea','In big cities']},
+    {tag:'Ex. 2 · Q2', q:'What do snow leopards look like?', a:0, hint:'Fur, spots, tail, paws...',
+     o:['Thick fur with black spots, a long tail and big paws','Short red fur and small ears','No fur and very long legs','Green scales and wings']},
+    {tag:'Ex. 2 · Q3', q:'What keeps snow leopards warm?', a:0, hint:'It is on its body.',
+     o:['Their thick fur','A warm fire in the cave','The hot sun','Thick ice']},
+    {tag:'Ex. 2 · Q4', q:'What do snow leopards eat?', a:0, hint:'Two wild animals from the mountains.',
+     o:['Wild sheep and goats','Fish and frogs','Grass and leaves','Only birds and eggs']},
+    {tag:'Ex. 2 · Q5', q:'How far can snow leopards jump?', a:0, hint:'A big number of feet.',
+     o:['Up to 50 feet','Up to 5 feet','Up to 500 feet','They cannot jump']},
+    {tag:'Ex. 2 · Q6', q:'How often do snow leopards attack humans?', a:0, hint:'Luckily for us...',
+     o:['Rarely, almost never','Every day','Every winter','Always, when they are hungry']},
+    {tag:'Ex. 2 · Q7', q:'How many snow leopards are there in Kazakhstan?', a:0, hint:'A small, sad number.',
+     o:['Fewer than 200','About 2,000','More than 20,000','Exactly 200']},
+    {tag:'Ex. 3 · 1', q:'They call the snow leopard a ___ because few people see one.', a:0, hint:'The name of the story!',
+     o:['ghost','tracks','prey','survive']},
+    {tag:'Ex. 3 · 2', q:'A snow leopard\u2019s spots help it ___ from other animals.', a:0, hint:'So nobody can see it.',
+     o:['hide','jump','attack','protect']},
+    {tag:'Ex. 3 · 3', q:'There are lots of ___ animals in the mountains.', a:0, hint:'Living in nature, not with people.',
+     o:['wild','thick','soft','long']},
+    {tag:'Ex. 3 · 4', q:'Endangered ___ need protecting.', a:0, hint:'Snow leopards are one of these.',
+     o:['species','tracks','paws','spots']},
+    {tag:'Ex. 3 · 5', q:'I ___ I see a snow leopard one day.', a:0, hint:'You want something good to happen.',
+     o:['hope','hide','survive','protect']}
+  ]},
+{ id:'battle2', areaId:'battle2Area', bossName:'Ice Golem', bossSub:'The Statue That Wakes', hp:16, img:'img/ice-golem.jpg',
+  line:'"WHO... WAKES... THE STONE?"',
+  summonText:'Cracks of blue light run through the ice statue. The ground shakes. The statue was never a statue.',
+  summonBtn:'Wake the Ice Golem',
+  questions:[
+    {tag:'Ex. 6 · Parrot', q:'A parrot has got a ___ beak.', a:0, hint:'Like a small knife.',
+     o:['sharp','long','thick','wide']},
+    {tag:'Ex. 6 · Parrot', q:'A parrot has got a ___ body.', a:0, hint:'Not big at all.',
+     o:['small','big','thick','wide']},
+    {tag:'Ex. 6 · Bear', q:'A bear has got ___ teeth.', a:0, hint:'Careful — they can bite!',
+     o:['sharp','small','thin','long']},
+    {tag:'Ex. 6 · Bear', q:'A bear has got ___ fur.', a:0, hint:'It keeps the bear warm in winter.',
+     o:['thick','thin','small','sharp']},
+    {tag:'Ex. 6 · Giraffe', q:'A giraffe has got a ___ neck.', a:0, hint:'It eats leaves from tall trees.',
+     o:['long','small','thick','sharp']},
+    {tag:'Ex. 6 · Giraffe', q:'A giraffe has got ___ legs.', a:0, hint:'The same word as its neck.',
+     o:['long','small','thick','wide']},
+    {tag:'Ex. 5 · Parts', q:'Which part helps a seagull fly?', a:0, hint:'Two of them, on its sides.',
+     o:['wings','beak','legs','head']},
+    {tag:'Ex. 5 · Parts', q:'A goat has got ___ on its head.', a:0, hint:'Hard and curved.',
+     o:['horns','fins','scales','a beak']},
+    {tag:'Ex. 5 · Parts', q:'A trout has got ___ on its body.', a:0, hint:'Shiny, like small coins.',
+     o:['scales','fur','feathers','horns']},
+    {tag:'Speaking · Guess', q:'"Has it got a long neck?" — "Yes, it has." "Has it got long legs?" — "Yes!" What animal is it?', a:0, hint:'The tallest animal here.',
+     o:['a giraffe','a bear','a parrot','a goat']},
+    {tag:'Speaking · Guess', q:'"Has it got wings?" — "Yes." "Has it got a beak?" — "Yes!" What animal is it?', a:0, hint:'A bird of the sea.',
+     o:['a seagull','a trout','a goat','a bear']},
+    {tag:'The Ghost', q:'A snow leopard has got ___ paws for walking on snow.', a:0, hint:'Like snowshoes.',
+     o:['big','small','thin','sharp']}
+  ]}
+];
+
+/* ================= AUDIO (monster/sword/dragon/party sounds: files in a/; small UI sounds: WebAudio) ================= */
+const AudioEngine = {
+  ctx:null, master:null, on:true,
+  files:{
+    wraithAppear:'a/wraith-appear.mp3', wraithHit:'a/wraith-hit.mp3', wraithPain:'a/wraith-pain.mp3', wraithVoice:'a/wraith-voice.mp3',
+    golemAppear:'a/golem-appear.mp3', golemHit:'a/golem-hit.mp3', golemPain:'a/golem-pain.mp3', golemVoice:'a/golem-voice.mp3',
+    sword:['a/sword1.mp3','a/sword2.mp3','a/sword3.mp3'],
+    partyHit:['a/party-hit1.mp3','a/party-hit2.mp3','a/party-hit3.mp3','a/party-hit4.mp3'],
+    dragonRoar:'a/dragon-roar.mp3', boyVoice:'a/boy-voice.mp3'
+  },
+  _preloaded:[], _active:new Set(),
+  preload(){
+    if(this._preloaded.length || typeof Audio==='undefined') return;
+    const urls=[];
+    Object.values(this.files).forEach(v=>{ if(Array.isArray(v)) urls.push(...v); else urls.push(v); });
+    urls.forEach(url=>{ const a=new Audio(url); a.preload='auto'; a.load(); this._preloaded.push(a); });
+  },
+  playFile(url, volume=1, rate=1){
+    if(!this.on || typeof Audio==='undefined') return;
+    const a=new Audio(url);
+    a.volume=Math.max(0, Math.min(1, volume));
+    a.playbackRate=rate;
+    this._active.add(a);
+    const done=()=> this._active.delete(a);
+    a.onended=done; a.onerror=done;
+    const p=a.play();
+    if(p && p.catch) p.catch(done);
+  },
+  stopFiles(){
+    this._active.forEach(a=>{ try{ a.pause(); }catch(e){} });
+    this._active.clear();
+  },
+  ensure(){
+    if(!this.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.9;
+      this.master.connect(this.ctx.destination);
+    }
+    if(this.ctx.state === 'suspended') this.ctx.resume();
+    return true;
+  },
+  env(gainNode, t0, peak, dur){
+    gainNode.gain.setValueAtTime(0.0001, t0);
+    gainNode.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002), t0 + 0.015);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  },
+  tone(freq, freqEnd, type, dur, peak, delay=0, filterFreq=null){
+    if(!this.on || !this.ensure()) return;
+    const t0 = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t0);
+    if(freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd,1), t0 + dur);
+    let node = osc;
+    if(filterFreq){
+      const f = this.ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value = filterFreq;
+      osc.connect(f); node = f;
+    }
+    node.connect(g); g.connect(this.master);
+    this.env(g, t0, peak, dur);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+  },
+  noise(dur, peak, delay=0, filterType='lowpass', filterFreq=800, q=0.8){
+    if(!this.on || !this.ensure()) return;
+    const t0 = this.ctx.currentTime + delay;
+    const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let last = 0;
+    for(let i=0;i<len;i++){ const white = Math.random()*2-1; last = (last + 0.04*white)/1.04; data[i] = (filterType==='lowpass' ? last*3.2 : white); }
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = filterFreq; f.Q.value = q;
+    const g = this.ctx.createGain();
+    src.connect(f); f.connect(g); g.connect(this.master);
+    this.env(g, t0, peak, dur);
+    src.start(t0); src.stop(t0 + dur + 0.05);
+  },
+  click(){ this.tone(620, 420, 'triangle', 0.07, 0.10); this.noise(0.03, 0.03, 0, 'highpass', 3000); },
+  sword(volume=0.95){
+    const url=this.files.sword[Math.floor(Math.random()*this.files.sword.length)];
+    this.playFile(url, volume, 0.94 + Math.random()*0.12);
+  },
+  wraithAppear(){ this.playFile(this.files.wraithAppear, 0.95); },
+  wraithPain(){ this.playFile(this.files.wraithPain, 0.9); },
+  wraithCall(){ this.playFile(this.files.wraithVoice, 1); },
+  golemAppear(){ this.playFile(this.files.golemAppear, 0.95); },
+  golemPain(){ this.playFile(this.files.golemPain, 0.9); },
+  golemCall(){ this.playFile(this.files.golemVoice, 1); },
+  monsterHit(kind){ this.playFile(kind==='battle1' ? this.files.wraithHit : this.files.golemHit, 0.95); },
+  partyHit(i){ this.playFile(this.files.partyHit[i%4], 0.9); },
+  cursed(){ [98,116.54,138.59,196].forEach(f=> this.tone(f, f, 'sine', 1.6, 0.11)); this.noise(0.3, 0.08, 0, 'lowpass', 300); },
+  blessed(){ [523,659,784].forEach((f,i)=> this.tone(f, f, 'sine', 0.55, 0.08, i*0.11)); },
+  dice(){ for(let i=0;i<7;i++) this.noise(0.035, 0.12, i*0.075, 'bandpass', 1800+Math.random()*1400, 3); },
+  nat20(){ [392,523,659,784].forEach((f,i)=> this.tone(f, f, 'sawtooth', 0.7, 0.07, i*0.1, 2200)); },
+  nat1(){ this.tone(220, 82, 'sawtooth', 0.85, 0.12, 0, 900); },
+  shield(){ [1318,1760,2349].forEach((f,i)=> this.tone(f, f*1.01, 'sine', 0.7, 0.07, i*0.07)); },
+  potion(){ [660,880,1108].forEach((f,i)=> this.tone(f, f*1.12, 'sine', 0.28, 0.09, i*0.09)); },
+  scroll(){ [880,1174].forEach((f,i)=> this.tone(f, f, 'triangle', 0.4, 0.09, i*0.12)); },
+  dragonRoar(){ this.playFile(this.files.dragonRoar, 1); },
+  victory(){ [392,523,659,784,1046].forEach((f,i)=> this.tone(f, f, 'sawtooth', 0.85, 0.075, i*0.13, 2400)); },
+  bell(){ [1046,1568].forEach(f=> this.tone(f, f*0.995, 'sine', 1.4, 0.10)); },
+  chime(){ [784,988,1174].forEach((f,i)=> this.tone(f, f, 'sine', 0.6, 0.08, i*0.1)); },
+  boyCall(){ this.playFile(this.files.boyVoice, 1); }
+};
+AudioEngine.preload();
+</script>
+<script>
+/* ================= STATE ================= */
+const STAGES = [
+  {id:'guild',      name:'Guild Hall',        mins:3},
+  {id:'prologue',   name:'Prologue',          mins:4},
+  {id:'words',      name:'Words',             mins:6},
+  {id:'battle1',    name:'Battle 1',          mins:6},
+  {id:'solidarity', name:'Solidarity',        mins:3},
+  {id:'battle2',    name:'Battle 2',          mins:6},
+  {id:'quill',      name:'Quill Time',        mins:8},
+  {id:'epilogue',   name:'Epilogue',          mins:2}
+];
+const state = {
+  stageIdx:0, visited:new Set([0]),
+  wrath:CONFIG.wrathSeed, woken:CONFIG.wokenSeed,
+  noise:0, noiseTotal:0,
+  turnParty:0, speaker:null,
+  solidarityReward:false, rewardsApplied:false,
+  parties: CONFIG.parties.map(p=>({
+    name:p.name, color:p.color, hp:10, streak:0, shield:false, potion:1, scroll:1, sharedFact:false,
+    members:p.members.map(m=>({name:m.name, seedXp:m.xp, xpGain:0, points:0, status:'', noise:0, diary:false}))
+  }))
+};
+const $ = id => document.getElementById(id);
+const levelOf = xp => Math.floor(xp/10);
+const titleOf = lvl => lvl>=13 ? 'Hero' : lvl>=6 ? 'Knight' : lvl>=3 ? 'Squire' : 'Novice';
+const newXpOf = m => Math.max(0, m.seedXp + Math.max(-10, Math.min(20, m.xpGain)));
+const presentMembers = p => p.members.filter(m=>m.status!=='absent');
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 3400);
+}
+function shakeScreen(){ document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); }
+
+/* ================= STAGE NAVIGATION + TIMER ================= */
+let stageTimeLeft = STAGES[0].mins*60, stageTimerInt = null;
+function fmtTime(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function drawStageTimer(){
+  const el = $('stageTimer'); el.textContent = fmtTime(stageTimeLeft);
+  el.classList.toggle('low', stageTimeLeft<=30 && stageTimeLeft>0);
+}
+function stopStageTimer(){ clearInterval(stageTimerInt); stageTimerInt = null; }
+function renderRail(){
+  $('stageRail').innerHTML = STAGES.map((s,i)=>
+    `<button type="button" class="stage-btn ${i===state.stageIdx?'active':''} ${state.visited.has(i)?'visited':''}" data-stage="${i}">
+       <span class="tick">&#10003;</span>${s.name}<span class="mins">${s.mins} min</span></button>`).join('');
+  document.querySelectorAll('.stage-btn').forEach(b=> b.onclick = ()=> goStage(+b.dataset.stage));
+}
+function goStage(i, silent){
+  if(i<0 || i>=STAGES.length) return;
+  state.stageIdx = i; state.visited.add(i);
+  STAGES.forEach((s,j)=> $('stage-'+s.id).classList.toggle('on', j===i));
+  stopStageTimer(); stageTimeLeft = STAGES[i].mins*60; drawStageTimer();
+  renderRail();
+  $('prevLabel').textContent = i>0 ? STAGES[i-1].name : '';
+  $('nextLabel').textContent = i<STAGES.length-1 ? STAGES[i+1].name : '';
+  $('prevBtn').disabled = i===0; $('nextBtn').disabled = i===STAGES.length-1;
+  $('mainCol').scrollTop = 0;
+  if(STAGES[i].id==='epilogue') renderEpilogue();
+  if(!silent) AudioEngine.click();
+}
+$('prevBtn').onclick = ()=> goStage(state.stageIdx-1);
+$('nextBtn').onclick = ()=> goStage(state.stageIdx+1);
+$('guildBtn').onclick = ()=> goStage(0);
+$('stageTimer').onclick = ()=>{
+  AudioEngine.click();
+  if(stageTimerInt){ stopStageTimer(); return; }
+  stageTimerInt = setInterval(()=>{
+    stageTimeLeft--; drawStageTimer();
+    if(stageTimeLeft<=0){ stopStageTimer(); stageTimeLeft=0; drawStageTimer(); AudioEngine.bell(); toast('Stage time is over, Keepers.'); }
+  },1000);
+};
+$('resetStageBtn').onclick = ()=>{
+  AudioEngine.click(); stopStageTimer();
+  stageTimeLeft = STAGES[state.stageIdx].mins*60; drawStageTimer();
+  const id = STAGES[state.stageIdx].id;
+  const def = BATTLES.find(b=>b.id===id);
+  if(def){ initBattle(def); toast('Battle reset. The creature waits in the mist.'); }
+  else toast('Stage timer reset.');
+};
+$('resetLessonBtn').onclick = ()=>{ if(confirm('Reset the whole lesson? All points and noise will be cleared.')) location.reload(); };
+$('soundBtn').onclick = e=>{
+  AudioEngine.on = !AudioEngine.on;
+  if(!AudioEngine.on) AudioEngine.stopFiles();
+  e.target.textContent = 'Sound: ' + (AudioEngine.on ? 'on' : 'off');
+  if(AudioEngine.on) AudioEngine.click();
+};
+
+/* ================= GUILD HALL ================= */
+function renderLeaderboard(){
+  const rows = [];
+  state.parties.forEach(p=> p.members.forEach(m=> rows.push({m,p})));
+  rows.sort((a,b)=> b.m.seedXp - a.m.seedXp);
+  $('leaderboard').innerHTML = rows.map((r,i)=>{
+    const lvl = levelOf(r.m.seedXp);
+    return `<div class="lb-row">
+      <div class="rank">${i+1}</div>
+      <div class="nm">${r.m.name} <span class="chip" style="background:${r.p.color}">${r.p.name}</span></div>
+      <div class="bar xp"><i style="width:${Math.min(100,(r.m.seedXp%100))}%"></i></div>
+      <div class="lvl">Level ${lvl} · ${titleOf(lvl)}</div>
+      <div class="xpnum">${r.m.seedXp} XP</div>
+    </div>`;
+  }).join('');
+  const top = rows[0];
+  $('topNum').textContent = top.m.name;
+  $('wrathNum').textContent = state.wrath;
+  $('wokenNum').textContent = state.woken;
+}
+
+/* ================= PARTY RAIL ================= */
+function partyLessonXp(p){ return p.members.reduce((s,m)=> s + m.xpGain, 0); }
+function renderPartyRail(){
+  $('partyCards').innerHTML = state.parties.map((p,pi)=>`
+  <div class="party-card ${pi===state.turnParty?'turn':''}" id="partyCard${pi}" style="border-left-color:${p.color}">
+    <div class="party-head">
+      <button type="button" class="party-name" data-setturn="${pi}" title="Make it this party\u2019s turn" style="color:${p.color}; text-align:left">${p.name}</button>
+      <span class="shield-badge ${p.shield?'on':''}">
+        <svg width="17" height="19" viewBox="0 0 24 28"><path d="M12 1 L22 5 V13 C22 20 17 25 12 27 C7 25 2 20 2 13 V5 Z" fill="#7fd4e6" stroke="#dff4fc"/></svg>SHIELD
+      </span>
+    </div>
+    <div class="mini-row">HP<span class="bar hp"><i style="width:${Math.max(0,p.hp)*10}%"></i></span><span class="val">${Math.max(0,p.hp)}/10</span></div>
+    <div class="mini-row">XP<span class="bar xp"><i style="width:${Math.max(0,Math.min(100,partyLessonXp(p)*2.5))}%"></i></span><span class="val">+${partyLessonXp(p)}</span></div>
+    <div class="mini-row">STREAK<span class="streak-pips">${[0,1,2].map(i=>`<span class="pip ${p.streak>i?'on':''}"></span>`).join('')}</span><span class="val">${Math.min(p.streak,3)}/3</span></div>
+    <div class="item-row">
+      <button type="button" class="item-btn" data-potion="${pi}" ${p.potion<=0?'disabled':''}>Potion x${p.potion}</button>
+      <button type="button" class="item-btn" data-scroll="${pi}" ${p.scroll<=0?'disabled':''}>Scroll x${p.scroll}</button>
+    </div>
+    ${p.members.map((m,mi)=>{
+      const lvl = levelOf(newXpOf(m));
+      const isSpeaker = state.speaker && state.speaker.partyIdx===pi && state.speaker.memberIdx===mi;
+      return `<div class="member ${m.status} ${isSpeaker?'speaker':''}">
+        <span class="mname">${m.name}${m.diary?' <span class="diary">DIARY</span>':''}</span>
+        <span class="mtitle">Lv ${lvl} ${titleOf(lvl)}</span>
+        <sup>${m.points}</sup></div>`;
+    }).join('')}
+  </div>`).join('');
+  document.querySelectorAll('[data-setturn]').forEach(b=> b.onclick = ()=>{
+    state.turnParty = +b.dataset.setturn; state.speaker = null;
+    $('d20Who').textContent = 'Speaker: roll the d20';
+    AudioEngine.click(); renderPartyRail(); refreshBattleHeads();
+  });
+  document.querySelectorAll('[data-potion]').forEach(b=> b.onclick = ()=> usePotion(+b.dataset.potion));
+  document.querySelectorAll('[data-scroll]').forEach(b=> b.onclick = ()=> useScroll(+b.dataset.scroll));
+}
+function flashParty(pi, kind){
+  const card = $('partyCard'+pi); if(!card) return;
+  card.classList.remove('flash-red','flash-blue'); void card.offsetWidth;
+  card.classList.add(kind==='blue' ? 'flash-blue' : 'flash-red');
+}
+
+/* ================= GUILD CHECK (home task) ================= */
+function renderCheckGrid(){
+  $('checkGrid').innerHTML = state.parties.map((p,pi)=> p.members.map((m,mi)=>`
+    <div class="check-row">
+      <div class="who">${m.name}<span class="pty">${p.name}</span></div>
+      ${['blessed','cursed','absent'].map(s=>
+        `<button type="button" class="state-chip ${m.status===s?'sel-'+s:''}" data-check="${pi}:${mi}:${s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}
+    </div>`).join('')).join('');
+  document.querySelectorAll('[data-check]').forEach(b=> b.onclick = ()=>{
+    const [pi,mi,s] = b.dataset.check.split(':');
+    const m = state.parties[+pi].members[+mi];
+    m.status = (m.status===s) ? '' : s;
+    if(m.status==='cursed'){ AudioEngine.cursed(); toast(m.name + ' is cursed: −2 points, maximum grade 8 today.'); }
+    else if(m.status==='blessed') AudioEngine.blessed();
+    else AudioEngine.click();
+    renderCheckGrid(); renderPartyRail();
+  });
+}
+
+/* ================= NOISE DRAGON ================= */
+function drawNoise(){
+  const label = (state.noise>=8 ? 'DRAGON STIRS' : 'DRAGON SLEEPS') + ' · ' + state.noise + '/10';
+  $('noiseLabel').textContent = label;
+  $('noiseFill').style.width = (state.noise*10) + '%';
+  $('noisePill').classList.toggle('danger', state.noise>=8);
+  $('quillNoiseBtn').textContent = label;
+}
+function addNoise(member){
+  state.noise++; state.noiseTotal++;
+  if(member) member.noise++;
+  drawNoise();
+  if(state.noise>=10) wakeDragon();
+}
+function wakeDragon(){
+  state.woken++; state.wrath++; state.noise = 0;
+  AudioEngine.dragonRoar(); shakeScreen();
+  const loud = [];
+  state.parties.forEach(p=>{
+    p.hp = Math.max(0, p.hp-1);
+    const sorted = [...p.members].sort((a,b)=> b.noise-a.noise);
+    if(sorted[0] && sorted[0].noise>0){
+      sorted[0].diary = true; sorted[0].xpGain -= 5;
+      loud.push(sorted[0].name + ' (' + p.name + ')');
+    }
+  });
+  $('wakeText').innerHTML = 'The old dragon opens one eye. Every party loses 1 HP.' +
+    (loud.length ? '<br>Written in the diary, −5 XP: <b>' + loud.join(', ') + '</b>.' : '') +
+    '<br>Wrath is now ' + state.wrath + '. The dragon has woken ' + state.woken + ' time(s).';
+  $('wakeFlash').classList.add('on');
+  drawNoise(); renderPartyRail(); renderLeaderboard(); renderNoiseGrid();
+}
+$('noisePill').onclick = ()=>{ AudioEngine.click(); addNoise(null); };
+$('wakeCloseBtn').onclick = ()=>{ AudioEngine.click(); $('wakeFlash').classList.remove('on'); };
+function renderNoiseGrid(){
+  $('noiseGrid').innerHTML = state.parties.map((p,pi)=> p.members.map((m,mi)=>`
+    <div class="check-row">
+      <div class="who">${m.name}<span class="pty">${p.name} · noise ${m.noise}</span></div>
+      <button type="button" class="state-chip" data-noise="${pi}:${mi}">+1 noise</button>
+    </div>`).join('')).join('');
+  document.querySelectorAll('[data-noise]').forEach(b=> b.onclick = ()=>{
+    const [pi,mi] = b.dataset.noise.split(':');
+    AudioEngine.click();
+    addNoise(state.parties[+pi].members[+mi]);
+    renderNoiseGrid();
+  });
+}
+$('noiseWhoBtn').onclick = ()=>{ AudioEngine.click(); renderNoiseGrid(); $('noisePanel').classList.add('on'); };
+$('noisePanelClose').onclick = ()=>{ AudioEngine.click(); $('noisePanel').classList.remove('on'); };
+
+/* ================= VOCABULARY ================= */
+function renderWords(){
+  $('wordChips').innerHTML = WORDS.map((w,i)=>
+    `<button type="button" class="word-chip" data-word="${i}">${w.w}</button>`).join('');
+  document.querySelectorAll('[data-word]').forEach(b=> b.onclick = ()=>{
+    const w = WORDS[+b.dataset.word];
+    document.querySelectorAll('.word-chip').forEach(c=> c.classList.remove('on'));
+    b.classList.add('on','seen');
+    $('defCard').innerHTML = `<div class="dw">${w.w}</div><div class="dd">${w.d}</div><div class="de">${w.e}</div>`;
+    AudioEngine.click();
+  });
+}
+document.querySelectorAll('.tab').forEach(t=> t.onclick = ()=>{
+  document.querySelectorAll('.tab').forEach(x=> x.classList.remove('on'));
+  t.classList.add('on');
+  ['words','text','parts'].forEach(k=> $('pane-'+k).style.display = k===t.dataset.tab ? 'block' : 'none');
+  AudioEngine.click();
+});
+function renderParts(ai){
+  $('animalTabs').innerHTML = PARTS.map((a,i)=>
+    `<button type="button" class="pill ${i===ai?'gold':''}" data-animal="${i}">${a.animal}</button>`).join('');
+  document.querySelectorAll('[data-animal]').forEach(b=> b.onclick = ()=>{ AudioEngine.click(); renderParts(+b.dataset.animal); });
+  const a = PARTS[ai];
+  $('partChips').innerHTML = a.parts.map((pt,i)=>
+    `<button type="button" class="word-chip" data-part="${i}">${pt[0]}</button>`).join('');
+  $('partSentence').innerHTML = '<b>' + a.animal + '</b> — ' + a.note + '. Tap a part.';
+  document.querySelectorAll('[data-part]').forEach(b=> b.onclick = ()=>{
+    document.querySelectorAll('#partChips .word-chip').forEach(c=> c.classList.remove('on'));
+    b.classList.add('on','seen');
+    $('partSentence').textContent = a.parts[+b.dataset.part][1];
+    AudioEngine.click();
+  });
+}
+function renderDescribe(){
+  $('describeGrid').innerHTML = DESCRIBE.map(d=>`
+    <div class="card describe-card">
+      <img src="${d.img}" alt="${d.name}" onerror="this.style.display='none'">
+      <h4>${d.name}</h4>
+      ${d.lines.map(l=>`<div class="gap-line">has got ${l[0]} <span class="gap" data-answer="${l[1]}">___</span> ${l[2]}</div>`).join('')}
+    </div>`).join('');
+  bindGaps($('describeGrid'));
+}
+function bindGaps(root){
+  root.querySelectorAll('.gap').forEach(g=> g.onclick = ()=>{
+    if(g.classList.contains('revealed')) return;
+    g.textContent = g.dataset.answer; g.classList.add('revealed'); AudioEngine.chime();
+  });
+}
+</script>
+<script>
+/* ================= BATTLES ================= */
+const battleState = {};
+function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
+function initBattle(def){
+  if(battleState[def.id] && battleState[def.id].timerInt) clearInterval(battleState[def.id].timerInt);
+  battleState[def.id] = {
+    def, summoned:false, bossHp:def.hp, qIdx:0, picked:null, shown:false, resolved:false,
+    defeated:false, finished:false, timeLeft:45, timerInt:null, hintShown:false,
+    hiddenOpts:new Set(), lineShown:false, msg:'',
+    questions: def.questions.map(q=>({...q, opts:shuffle(q.o.map((text,i)=>({text, correct:i===q.a})))}))
+  };
+  renderBattle(def);
+}
+function curBattle(){ return battleState[STAGES[state.stageIdx].id] || null; }
+function refreshBattleHeads(){ const bs = curBattle(); if(bs && bs.summoned && !bs.finished) renderBattle(bs.def); }
+function bossPain(bs){ if(bs.def.id==='battle1') AudioEngine.wraithPain(); else AudioEngine.golemPain(); }
+function slashBoss(bs){
+  const card = $('bossCard-'+bs.def.id); if(!card) return;
+  card.classList.remove('slashed','hit-flash'); void card.offsetWidth;
+  card.classList.add('slashed','hit-flash');
+}
+function rotateTurn(){
+  for(let k=1;k<=4;k++){
+    const ni = (state.turnParty+k)%4;
+    if(presentMembers(state.parties[ni]).length){ state.turnParty = ni; return; }
+  }
+}
+function stopQTimer(bs){ if(bs.timerInt){ clearInterval(bs.timerInt); bs.timerInt = null; } }
+
+function renderBattle(def){
+  const bs = battleState[def.id], area = $(def.areaId);
+  if(!bs.summoned){
+    area.innerHTML = `<div class="card summon-zone">
+      <p>${def.summonText}</p>
+      <button type="button" class="big-summon" id="summon-${def.id}">${def.summonBtn}</button>
+      <p class="small" style="margin-top:14px">Turn: <b>${state.parties[state.turnParty].name}</b> · Roll the d20 to choose the speaker · Natural 20 = double damage · Natural 1 = party −1 HP</p>
+    </div>`;
+    $('summon-'+def.id).onclick = ()=>{
+      bs.summoned = true; shakeScreen();
+      if(def.id==='battle1') AudioEngine.wraithAppear(); else AudioEngine.golemAppear();
+      renderBattle(def);
+    };
+    return;
+  }
+  if(bs.finished){
+    area.innerHTML = `<div class="card summon-zone">
+      <h3 style="font-family:var(--serif); font-size:38px; color:var(--gold2)">${bs.defeated ? 'The ' + def.bossName + ' Is Defeated!' : 'The ' + def.bossName + ' Retreats'}</h3>
+      <p>${bs.defeated
+        ? (def.id==='battle1' ? 'The wraith melts into cold mist. Behind the Ghost, the golden glow breathes again — safe, for now.'
+                              : 'The golem cracks, sighs like falling snow, and sleeps once more. A statue again.')
+        : 'The bell of the mountain rings. The creature slips back into the mist — wounded, and angry.'}</p>
+      <p>${state.parties.map(p=>`<span class="chip" style="background:${p.color}">${p.name}</span> HP ${Math.max(0,p.hp)}/10 · +${partyLessonXp(p)} XP`).join(' &nbsp; ')}</p>
+      <div class="row" style="justify-content:center; margin-top:18px">
+        <button type="button" class="big-summon" id="battleNext-${def.id}">To the Next Stage</button>
+      </div></div>`;
+    $('battleNext-'+def.id).onclick = ()=> goStage(state.stageIdx+1);
+    return;
+  }
+  const q = bs.questions[bs.qIdx];
+  const turnP = state.parties[state.turnParty];
+  const sp = state.speaker;
+  const speakerOk = sp && sp.battleId===def.id && sp.qIdx===bs.qIdx && sp.partyIdx===state.turnParty;
+  const speakerName = speakerOk ? turnP.members[sp.memberIdx].name : null;
+  area.innerHTML = `
+  <div class="battle-top">
+    <div class="boss-card" id="bossCard-${def.id}">
+      <div class="boss-name">${def.bossName}</div>
+      <div class="boss-sub">${def.bossSub}</div>
+      <div class="boss-stage"><img class="boss-img" src="${def.img}" alt="${def.bossName}"><div class="slash"></div></div>
+      <div class="boss-hpwrap">
+        <div class="bar"><i style="width:${Math.max(0,bs.bossHp/def.hp*100)}%"></i></div>
+        <div class="boss-hp-num">HP ${Math.max(0,bs.bossHp)} / ${def.hp}</div>
+      </div>
+      <button type="button" class="pill" id="listen-${def.id}" style="margin-top:10px">Listen</button>
+      <div class="listen-line">${bs.lineShown ? def.line : ''}</div>
+    </div>
+    <div>
+      <div class="turn-pills">
+        <span class="turn-pill">Turn: <b style="color:${turnP.color}">${turnP.name}</b></span>
+        <span class="turn-pill">Speaker: <b>${speakerName ? speakerName + (sp.roll===20 ? ' · NATURAL 20' : '') : 'roll the d20'}</b></span>
+        <span class="turn-pill">Question <b>${bs.qIdx+1} / ${bs.questions.length}</b></span>
+      </div>
+      <div class="q-card">
+        <div class="q-eyebrow">${q.tag}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="tiles">
+          ${q.opts.map((o,i)=>{
+            let cls = 'tile';
+            if(bs.hiddenOpts.has(i)) cls += ' dim';
+            if(bs.picked===i) cls += ' picked';
+            if(bs.shown && o.correct) cls += ' correct';
+            if(bs.shown && bs.picked===i && !o.correct) cls += ' wrongpick';
+            return `<button type="button" class="${cls}" data-tile="${i}" ${bs.resolved||bs.hiddenOpts.has(i)?'disabled':''}>
+              <span class="tlet">${'ABCD'[i]}</span>${o.text}</button>`;
+          }).join('')}
+        </div>
+        <div class="hint-box ${bs.hintShown?'on':''}">Potion hint: ${q.hint}</div>
+        ${bs.resolved
+          ? `<div class="score-row"><button type="button" class="score-btn next" id="nextQ-${def.id}" style="display:block">${bs.qIdx+1>=bs.questions.length ? 'Finish the Battle' : 'Next Question'}</button></div>`
+          : `<div class="score-row">
+               <button type="button" class="score-btn show" id="showA-${def.id}">Show answer</button>
+               <button type="button" class="score-btn correct" id="vCorrect-${def.id}">Correct</button>
+               <button type="button" class="score-btn help" id="vHelp-${def.id}">Correct with help</button>
+               <button type="button" class="score-btn wrong" id="vWrong-${def.id}">Wrong</button>
+             </div>`}
+        <div class="q-timer-row">
+          <span class="q-timer ${bs.timeLeft<=10?'low':''}" id="qTimer-${def.id}">${fmtTime(Math.max(0,bs.timeLeft))}</span>
+          <button type="button" class="pill small" id="qTimerBtn-${def.id}">${bs.timerInt ? 'Pause' : 'Start timer'}</button>
+          ${[30,45,60].map(s=>`<button type="button" class="pill small" data-preset="${s}">${s}s</button>`).join('')}
+          <span class="spacer"></span>
+          <button type="button" class="pill small" id="skipQ-${def.id}">Skip question</button>
+        </div>
+        <div class="battle-msg">${bs.msg}</div>
+      </div>
+    </div>
+  </div>`;
+  area.querySelectorAll('[data-tile]').forEach(t=> t.onclick = ()=>{
+    bs.picked = +t.dataset.tile; AudioEngine.click(); renderBattle(def);
+  });
+  $('listen-'+def.id).onclick = ()=>{
+    bs.lineShown = true;
+    if(def.id==='battle1') AudioEngine.wraithCall(); else AudioEngine.golemCall();
+    renderBattle(def);
+  };
+  if(!bs.resolved){
+    $('showA-'+def.id).onclick = ()=>{ bs.shown = true; AudioEngine.click(); renderBattle(def); };
+    $('vCorrect-'+def.id).onclick = ()=> verdict(bs,'correct');
+    $('vHelp-'+def.id).onclick = ()=> verdict(bs,'help');
+    $('vWrong-'+def.id).onclick = ()=> verdict(bs,'wrong');
+  } else {
+    $('nextQ-'+def.id).onclick = ()=> nextQuestion(bs);
+  }
+  $('qTimerBtn-'+def.id).onclick = ()=> toggleQTimer(bs);
+  area.querySelectorAll('[data-preset]').forEach(b=> b.onclick = ()=>{
+    stopQTimer(bs); bs.timeLeft = +b.dataset.preset; AudioEngine.click(); renderBattle(def);
+  });
+  $('skipQ-'+def.id).onclick = ()=>{
+    stopQTimer(bs); AudioEngine.click();
+    bs.msg = 'The Keepers let this one pass.';
+    bs.resolved = true; bs.shown = true;
+    renderBattle(def);
+  };
+}
+function toggleQTimer(bs){
+  AudioEngine.click();
+  if(bs.timerInt){ stopQTimer(bs); renderBattle(bs.def); return; }
+  if(bs.resolved) return;
+  bs.timerInt = setInterval(()=>{
+    bs.timeLeft--;
+    const el = $('qTimer-'+bs.def.id);
+    if(el){ el.textContent = fmtTime(Math.max(0,bs.timeLeft)); el.classList.toggle('low', bs.timeLeft<=10); }
+    if(bs.timeLeft<=0){ stopQTimer(bs); battleTimeout(bs); }
+  },1000);
+  renderBattle(bs.def);
+}
+function battleTimeout(bs){
+  if(bs.resolved) return;
+  bs.resolved = true; bs.shown = true;
+  const turnP = state.parties[state.turnParty];
+  turnP.streak = 0;
+  AudioEngine.monsterHit(bs.def.id);
+  const blocked = [];
+  state.parties.forEach((p,pi)=>{
+    setTimeout(()=> AudioEngine.partyHit(pi), 220 + pi*240);
+    if(p.shield){ p.shield = false; blocked.push(p.name); setTimeout(()=> flashParty(pi,'blue'), 220+pi*240); }
+    else { p.hp = Math.max(0, p.hp-1); setTimeout(()=> flashParty(pi,'red'), 220+pi*240); }
+  });
+  bs.msg = 'Time! The ' + bs.def.bossName + ' strikes every party: −1 HP' +
+           (blocked.length ? ' — blocked by the shield of ' + blocked.join(', ') + '!' : '.');
+  renderBattle(bs.def); renderPartyRail();
+}
+function verdict(bs, kind){
+  if(bs.resolved) return;
+  const sp = state.speaker;
+  if(!sp || sp.battleId!==bs.def.id || sp.qIdx!==bs.qIdx || sp.partyIdx!==state.turnParty){
+    toast('Roll the d20 to choose the speaker first.'); return;
+  }
+  stopQTimer(bs);
+  const p = state.parties[state.turnParty];
+  const member = p.members[sp.memberIdx];
+  bs.resolved = true; bs.shown = true;
+  let slash = false;
+  if(kind==='correct'){
+    const dmg = sp.roll===20 ? 4 : 2;
+    bs.bossHp -= dmg; member.points++; member.xpGain += 4; p.streak++;
+    slash = true;
+    AudioEngine.sword(); setTimeout(()=> bossPain(bs), 200);
+    bs.msg = member.name + ' strikes true! ' + bs.def.bossName + ' −' + dmg + ' HP. ' + member.name + ': +1 point, +4 XP.';
+    if(p.streak>=3 && !p.shield){
+      p.shield = true; setTimeout(()=> AudioEngine.shield(), 520);
+      bs.msg += ' Three correct in a row — ' + p.name + ' gain a SHIELD!';
+    }
+  } else if(kind==='help'){
+    bs.bossHp -= 1; p.streak = 0; slash = true;
+    presentMembers(p).forEach(m=> m.xpGain += 1);
+    AudioEngine.sword(0.55); setTimeout(()=> bossPain(bs), 200);
+    bs.msg = 'With the party\u2019s help the strike lands. ' + bs.def.bossName + ' −1 HP. Every Keeper of ' + p.name + ' +1 XP; ' + member.name + ' personally 0.';
+  } else {
+    bs.bossHp = Math.min(bs.def.hp, bs.bossHp + 1); p.streak = 0;
+    AudioEngine.monsterHit(bs.def.id);
+    if(p.shield){
+      p.shield = false;
+      setTimeout(()=> flashParty(state.turnParty,'blue'), 60);
+      bs.msg = 'Wrong! The ' + bs.def.bossName + ' strikes — but the SHIELD blocks it! The creature heals +1 HP.';
+    } else {
+      p.hp = Math.max(0, p.hp-1);
+      setTimeout(()=>{ flashParty(state.turnParty,'red'); AudioEngine.partyHit(state.turnParty); }, 160);
+      bs.msg = 'Wrong! The ' + bs.def.bossName + ' hits ' + p.name + ': −1 HP, and heals +1 HP.';
+    }
+  }
+  if(bs.bossHp<=0){
+    bs.bossHp = 0; bs.defeated = true; bs.finished = true;
+    setTimeout(()=> AudioEngine.victory(), 550);
+  }
+  renderBattle(bs.def); renderPartyRail();
+  if(slash) slashBoss(bs);
+}
+function nextQuestion(bs){
+  AudioEngine.click();
+  if(bs.qIdx+1 >= bs.questions.length){ bs.finished = true; renderBattle(bs.def); return; }
+  bs.qIdx++; bs.picked = null; bs.shown = false; bs.resolved = false;
+  bs.hintShown = false; bs.hiddenOpts = new Set(); bs.msg = ''; bs.timeLeft = 45;
+  state.speaker = null; $('d20Who').textContent = 'Speaker: roll the d20';
+  rotateTurn();
+  renderBattle(bs.def); renderPartyRail();
+}
+
+/* ================= D20 + ITEMS ================= */
+let rolling = false;
+$('d20Box').onclick = ()=>{
+  if(rolling) return; rolling = true;
+  AudioEngine.dice();
+  const box = $('d20Box');
+  box.classList.add('rolling'); box.classList.remove('nat20','nat1');
+  let ticks = 0;
+  const iv = setInterval(()=>{
+    $('d20Num').textContent = 1 + Math.floor(Math.random()*20);
+    if(++ticks > 8){ clearInterval(iv); finishRoll(); }
+  }, 70);
+  function finishRoll(){
+    box.classList.remove('rolling'); rolling = false;
+    const roll = 1 + Math.floor(Math.random()*20);
+    $('d20Num').textContent = roll;
+    const pi = state.turnParty, p = state.parties[pi];
+    const present = p.members.map((m,mi)=>({m,mi})).filter(x=> x.m.status!=='absent');
+    if(!present.length){
+      toast('No Keepers present in ' + p.name + '. Tap another party card to change the turn.');
+      state.speaker = null; renderPartyRail(); return;
+    }
+    const pick = present[Math.floor(Math.random()*present.length)];
+    const bs = curBattle();
+    state.speaker = {partyIdx:pi, memberIdx:pick.mi, roll, battleId: bs ? bs.def.id : null, qIdx: bs ? bs.qIdx : null};
+    $('d20Who').innerHTML = 'Speaker: <b>' + pick.m.name + '</b> (' + p.name + ')';
+    if(roll===20){ box.classList.add('nat20'); AudioEngine.nat20(); toast('Natural 20! ' + pick.m.name + ' strikes with double damage!'); }
+    else if(roll===1){
+      box.classList.add('nat1'); AudioEngine.nat1();
+      p.hp = Math.max(0, p.hp-1);
+      toast('Natural 1! ' + p.name + ' stumbles in the snow: −1 HP.');
+      setTimeout(()=> flashParty(pi,'red'), 60);
+    }
+    else AudioEngine.click();
+    renderPartyRail(); refreshBattleHeads();
+  }
+};
+function activeQuestion(){
+  const bs = curBattle();
+  if(!bs || !bs.summoned || bs.finished || bs.resolved) return null;
+  return bs;
+}
+function usePotion(pi){
+  const bs = activeQuestion();
+  if(!bs){ toast('Potions work in battle, while a question is open.'); return; }
+  if(pi!==state.turnParty){ toast('It is ' + state.parties[state.turnParty].name + '\u2019s turn.'); return; }
+  const p = state.parties[pi];
+  if(p.potion<=0){ toast(p.name + ' have no potions left.'); return; }
+  p.potion--; bs.hintShown = true; AudioEngine.potion();
+  renderPartyRail(); renderBattle(bs.def);
+}
+function useScroll(pi){
+  const bs = activeQuestion();
+  if(!bs){ toast('Scrolls work in battle, while a question is open.'); return; }
+  if(pi!==state.turnParty){ toast('It is ' + state.parties[state.turnParty].name + '\u2019s turn.'); return; }
+  const p = state.parties[pi];
+  if(p.scroll<=0){ toast(p.name + ' have no scrolls left.'); return; }
+  p.scroll--;
+  const q = bs.questions[bs.qIdx];
+  const wrong = shuffle(q.opts.map((o,i)=> o.correct ? -1 : i).filter(i=> i>=0));
+  bs.hiddenOpts = new Set(wrong.slice(1));
+  if(bs.picked!==null && bs.hiddenOpts.has(bs.picked)) bs.picked = null;
+  AudioEngine.scroll();
+  toast('The scroll burns with blue fire. Only two answers remain.');
+  renderPartyRail(); renderBattle(bs.def);
+}
+
+/* ================= SOLIDARITY ================= */
+function renderSolidarity(){
+  $('solidGrid').innerHTML = state.parties.map((p,pi)=>`
+    <div class="solid-card ${p.sharedFact?'done':''}" style="border-left-color:${p.color}">
+      <h4 style="color:${p.color}">${p.name}</h4>
+      <p class="small" style="margin-bottom:12px">${p.members.filter(m=>m.status!=='absent').map(m=>m.name).join(' · ')}</p>
+      <button type="button" class="pill ${p.sharedFact?'gold':''}" data-share="${pi}">${p.sharedFact ? 'Fact given — solidarity!' : 'We gave a fact to another party'}</button>
+    </div>`).join('');
+  document.querySelectorAll('[data-share]').forEach(b=> b.onclick = ()=>{
+    const p = state.parties[+b.dataset.share];
+    p.sharedFact = !p.sharedFact;
+    AudioEngine.click(); renderSolidarity();
+    if(state.parties.every(x=> x.sharedFact) && !state.solidarityReward){
+      state.solidarityReward = true;
+      state.parties.forEach(x=> presentMembers(x).forEach(m=> m.xpGain += 1));
+      AudioEngine.chime();
+      $('solidMsg').innerHTML = '<b>The Ghost bows her head to the Keepers.</b> Every Keeper +1 XP — nobody wins alone.';
+      renderPartyRail();
+    }
+  });
+}
+
+/* ================= QUILL TIME ================= */
+let quillLeft = 360, quillInt = null;
+function drawQuill(){
+  $('quillTimer').textContent = fmtTime(Math.max(0,quillLeft));
+  $('quillTimer').classList.toggle('low', quillLeft<=30);
+  $('quillStartBtn').textContent = quillInt ? 'Pause' : 'Start';
+}
+function stopQuill(){ clearInterval(quillInt); quillInt = null; drawQuill(); }
+$('openQuillBtn').onclick = ()=>{ AudioEngine.click(); $('quillOverlay').classList.add('on'); drawNoise(); drawQuill(); };
+$('quillCloseBtn').onclick = ()=>{ AudioEngine.click(); stopQuill(); $('quillOverlay').classList.remove('on'); };
+$('quillStartBtn').onclick = ()=>{
+  AudioEngine.click();
+  if(quillInt){ stopQuill(); return; }
+  quillInt = setInterval(()=>{
+    quillLeft--; drawQuill();
+    if(quillLeft<=0){ stopQuill(); quillLeft = 0; drawQuill(); AudioEngine.bell(); toast('Quill time is over. Pens down, Keepers.'); }
+  },1000);
+  drawQuill();
+};
+$('quillPlusBtn').onclick = ()=>{ quillLeft += 60; AudioEngine.click(); drawQuill(); };
+$('quillResetBtn').onclick = ()=>{ stopQuill(); quillLeft = 360; AudioEngine.click(); drawQuill(); };
+$('quillCheckBtn').onclick = ()=>{ stopQuill(); AudioEngine.bell(); toast('Time! Check notebooks — read your fact file to your partner.'); };
+$('quillNoiseBtn').onclick = ()=>{ AudioEngine.click(); addNoise(null); };
+$('revealEagleBtn').onclick = ()=>{
+  document.querySelectorAll('#stage-quill .gap').forEach(g=>{ g.textContent = g.dataset.answer; g.classList.add('revealed'); });
+  AudioEngine.chime();
+};
+bindGaps($('stage-quill'));
+$('boyListenBtn').onclick = ()=> AudioEngine.boyCall();
+
+/* ================= EPILOGUE ================= */
+function gradeOf(m){
+  if(m.status==='absent') return null;
+  let pts = m.points - (m.status==='cursed' ? 2 : 0);
+  pts = Math.max(0, pts);
+  let g = pts>=9 ? 10 : pts===8 ? 9 : pts===7 ? 8 : pts===6 ? 7 : pts===5 ? 6 : pts===4 ? 5 : pts===3 ? 4 : 3;
+  if(m.status==='cursed') g = Math.min(g, 8);
+  return g;
+}
+function renderEpilogue(){
+  const quiet = state.noiseTotal < 5 && state.woken === CONFIG.wokenSeed;
+  const b1 = battleState.battle1, b2 = battleState.battle2;
+  $('rewardsBox').innerHTML = `
+    <div class="reward-line"><span class="${quiet?'ok':'no'}">${quiet?'&#10003;':'&#10007;'}</span>
+      <span>Noise stayed below 5 (${state.noiseTotal} noise, dragon woke ${state.woken - CONFIG.wokenSeed} time(s)) → <b>+1 XP for every Keeper</b></span></div>
+    <div class="reward-line"><span class="${state.solidarityReward?'ok':'no'}">${state.solidarityReward?'&#10003;':'&#10007;'}</span>
+      <span>Solidarity: every party gave a fact → <b>+1 XP for every Keeper</b> ${state.solidarityReward?'(given)':''}</span></div>
+    <div class="reward-line"><span class="${b1&&b1.defeated?'ok':'no'}">${b1&&b1.defeated?'&#10003;':'&#10007;'}</span>
+      <span>Frost Wraith ${b1&&b1.defeated?'defeated':'not defeated'}</span></div>
+    <div class="reward-line"><span class="${b2&&b2.defeated?'ok':'no'}">${b2&&b2.defeated?'&#10003;':'&#10007;'}</span>
+      <span>Ice Golem ${b2&&b2.defeated?'defeated':'not defeated'}</span></div>`;
+  $('applyRewardsBtn').disabled = state.rewardsApplied || !quiet;
+  $('applyRewardsBtn').textContent = state.rewardsApplied ? 'Rewards given' : 'Give the rewards';
+  const rows = [];
+  state.parties.forEach(p=> p.members.forEach(m=> rows.push({m,p})));
+  $('gradesBox').innerHTML = `<table class="grades">
+    <tr><th>Keeper</th><th>Party</th><th>Points</th><th>Grade</th><th>XP</th><th>Level · Title</th></tr>
+    ${rows.map(({m,p})=>{
+      const g = gradeOf(m), nx = newXpOf(m), lvl = levelOf(nx);
+      return `<tr>
+        <td><b>${m.name}</b>${m.status==='cursed'?' <span style="color:#e8a4c0; font-size:13px; font-weight:900">CURSED</span>':''}${m.diary?' <span style="color:#ffb3b3; font-size:13px; font-weight:900">DIARY</span>':''}</td>
+        <td><span class="chip" style="background:${p.color}">${p.name}</span></td>
+        <td>${m.status==='absent' ? '—' : m.points}</td>
+        <td class="grade-num">${g===null ? '—' : g}</td>
+        <td>${m.seedXp} → <b>${nx}</b> (${nx-m.seedXp>=0?'+':''}${nx-m.seedXp})</td>
+        <td>Level ${lvl} · ${titleOf(lvl)}</td></tr>`;
+    }).join('')}
+  </table>`;
+}
+$('applyRewardsBtn').onclick = ()=>{
+  if(state.rewardsApplied) return;
+  const quiet = state.noiseTotal < 5 && state.woken === CONFIG.wokenSeed;
+  if(!quiet){ toast('The mountain was too loud today — no quiet reward.'); return; }
+  state.rewardsApplied = true;
+  state.parties.forEach(p=> presentMembers(p).forEach(m=> m.xpGain += 1));
+  AudioEngine.victory();
+  toast('Quiet Keepers! +1 XP for everyone.');
+  renderEpilogue(); renderPartyRail();
+};
+$('saveGuildBtn').onclick = ()=>{
+  const lines = ['Heroes of Professia · Chapter 13 · Ghost of the Mountains · ' + CONFIG.classLabel,
+    'Wrath: ' + state.wrath + ' · Dragon woken: ' + state.woken + ' · Noise this lesson: ' + state.noiseTotal];
+  state.parties.forEach(p=>{
+    lines.push(p.name + ' (HP ' + Math.max(0,p.hp) + '/10):');
+    p.members.forEach(m=>{
+      const g = gradeOf(m);
+      lines.push('  ' + m.name + ' — XP ' + m.seedXp + ' -> ' + newXpOf(m) +
+        ' · points ' + (m.status==='absent'?'absent':m.points) +
+        ' · grade ' + (g===null?'—':g) + (m.status==='cursed'?' · CURSED':'') + (m.diary?' · DIARY':''));
+    });
+  });
+  const text = lines.join('\n');
+  const done = ()=>{ $('saveNote').textContent = 'Summary copied. Screenshot this page too, Keeper of the Guild.'; AudioEngine.chime(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{ $('saveNote').textContent = 'Copy failed — take a screenshot of the grades table.'; });
+  } else {
+    $('saveNote').textContent = 'Take a screenshot of the grades table for the Guild Hall.';
+  }
+};
+
+/* ================= SNOWFALL ================= */
+(function snow(){
+  const cv = $('snow'), ctx = cv.getContext('2d');
+  let W, H, flakes = [];
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    flakes = Array.from({length:90}, ()=>({
+      x:Math.random()*W, y:Math.random()*H, r:0.8+Math.random()*2.2,
+      s:0.35+Math.random()*0.9, drift:Math.random()*Math.PI*2
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(235,245,255,.85)';
+    flakes.forEach(f=>{
+      f.y += f.s; f.drift += 0.008; f.x += Math.sin(f.drift)*0.35;
+      if(f.y > H+4){ f.y = -4; f.x = Math.random()*W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ================= INIT ================= */
+renderLeaderboard();
+renderCheckGrid();
+renderWords();
+renderParts(0);
+renderDescribe();
+renderSolidarity();
+BATTLES.forEach(initBattle);
+renderPartyRail();
+drawNoise();
+goStage(0, true);
+</script>
+</body>
+</html>
