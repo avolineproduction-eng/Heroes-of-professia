@@ -2231,8 +2231,20 @@ function nzDraw(){ const t=nzTotal(), pc=Math.min(100,t/NZMAX*100); $('#nzn').te
   const b=$('#nzbtn'); b.classList.toggle('warm',t>=NZMAX*.4&&t<NZMAX*.8); b.classList.toggle('hot',t>=NZMAX*.8); { const q=Math.min(1,t/NZMAX), cl=v=>Math.max(0,Math.min(1,v)); const av=b.querySelector('.nzav'); const br=(.6+.6*q).toFixed(2); av.querySelectorAll('i').forEach(x=>x.style.filter=`brightness(${br}) saturate(${(.6+.8*q).toFixed(2)})`); av.querySelector('.w').style.opacity=cl((q-.3)/.2); av.querySelector('.a').style.opacity=cl((q-.7)/.1); av.querySelector('.zz').style.visibility=q<.3?'visible':'hidden'; $('#nzst').textContent=q>=.8?'Dragon is waking!':q>=.3?'Dragon stirs…':'Dragon sleeps'; }
   const g=$('#nzgrid'); g.innerHTML=''; P.forEach((p,i)=>{ const d=document.createElement('div'); d.className='nzp'; d.style.setProperty('--c',p.c); d.innerHTML=`<h3>${p.n}<span>${nzParty(i)||''}</span></h3>`+p.members.map(m=>{ const v=NZ[m]||0; return `<button data-n="${m}" class="${v>=3?'l3':v===2?'l2':v===1?'l1':''}"><span>${m}${EAT[m]?' ✦':''}</span><b>${v?'+'+v:''}</b></button>`; }).join(''); g.appendChild(d); });
   g.querySelectorAll('button').forEach(x=>x.onclick=()=>nzAdd(x.dataset.n)); }
+
+/* ---------- low-latency sound: every file decoded once into memory (WebAudio) ---------- */
+const SND=(()=>{ const buf={}, pend={}; let lastRoar=null;
+ const ctx=()=>{ let c=window.__mfxAC; if(!c){ try{ c=window.__mfxAC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } return c; };
+ function load(n){ if(buf[n]) return Promise.resolve(); if(pend[n]) return pend[n]; const c=ctx(); if(!c) return Promise.resolve();
+  pend[n]=fetch('a/'+n+'.mp3').then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))).then(b=>{ buf[n]=b; }).catch(()=>{ delete pend[n]; }); return pend[n]; }
+ function play(n,vol=1,rate=1){ const b=buf[n], c=ctx(); if(!b||!c){ load(n); return null; } if(c.state==='suspended') c.resume(); const s=c.createBufferSource(); s.buffer=b; s.playbackRate.value=rate; const g=c.createGain(); g.gain.value=vol; s.connect(g); g.connect(c.destination); s.start(); if(n==='roar') lastRoar=s; return s; }
+ function stopRoar(){ try{ lastRoar&&lastRoar.stop(); }catch(e){} lastRoar=null; }
+ const unlock=()=>{ const c=ctx(); if(c&&c.state==='suspended') c.resume(); };
+ ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+ ['roar','g1','g2','g3','g4','g5','g6','m_hit','sw_clash1','sw_clash3','sw_clash5','m_frost1','m_frost2','m_frost_hurt','m_frost_rise','m_igolem1','m_igolem2','m_igolem_hurt','m_igolem_rise'].forEach(load);
+ return {load,play,stopRoar}; })();
 const SFX={roar:new Audio('a/roar.mp3'),g:[1,2,3,4,5,6].map(k=>new Audio('a/g'+k+'.mp3'))}; let lastG=-1;
-function growl(big){ try{ if(!/on/i.test($('#sfx').textContent)) return; let a; if(big){ a=SFX.roar; } else { let k; do{ k=Math.floor(Math.random()*6); }while(k===lastG); lastG=k; a=SFX.g[k]; } a.pause(); a.currentTime=0; a.volume=1; a.play().catch(()=>{}); }catch(e){} }
+function growl(big){ try{ if(!/on/i.test($('#sfx').textContent)) return; let a, nm; if(big){ a=SFX.roar; nm='roar'; } else { let k; do{ k=Math.floor(Math.random()*6); }while(k===lastG); lastG=k; a=SFX.g[k]; nm='g'+(k+1); } if(SND.play(nm,1,1)) return; a.pause(); a.currentTime=0; a.volume=1; a.play().catch(()=>{}); }catch(e){} }
 function nzAdd(n){ NZ[n]=(NZ[n]||0)+1; NZSUM++; NZLOG.push(n); nzSave(); growl(false); const b=$('#nzbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); nzDraw(); if(nzTotal()>=NZMAX) setTimeout(wakeDragon,350); }
 function wakeDragon(){ if(!nzTotal()) return; WAKES++; $('#nzpan').classList.remove('on'); const res=$('#drgres'); res.innerHTML='';
   P.forEach((p,i)=>{ const pts=nzParty(i); const d=document.createElement('div'); d.style.setProperty('--c',p.c);
@@ -2249,7 +2261,7 @@ $('#nzpan').onclick=e=>{ if(e.target.id==='nzpan') $('#nzpan').classList.remove(
 $('#nzundo').onclick=()=>{ const n=NZLOG.pop(); if(!n) return; NZSUM=Math.max(0,NZSUM-1); NZ[n]=Math.max(0,(NZ[n]||0)-1); if(!NZ[n]) delete NZ[n]; nzSave(); nzDraw(); };
 $('#nzclear').onclick=()=>{ NZSUM=Math.max(0,NZSUM-nzTotal()); NZ={}; NZLOG=[]; nzSave(); nzDraw(); };
 $('#nzwake').onclick=wakeDragon;
-$('#drgclose').onclick=()=>{ $('#drg').classList.remove('on','shake'); try{SFX.roar.pause();}catch(e){} };
+$('#drgclose').onclick=()=>{ $('#drg').classList.remove('on','shake'); try{SFX.roar.pause();}catch(e){} SND.stopRoar(); };
 $('#resetAll').addEventListener('click',()=>{ NZ={}; NZLOG=[]; EAT={}; NZSUM=0; WAKES=0; nzSave(); nzDraw(); });
 nzDraw();
 /* ---- Guild Hall campaign (XP across lessons) ---- */
@@ -2273,7 +2285,7 @@ async function saveGuild(){ const prev=GS.lessons[LESSON_ID]; const before={}; S
   STUDENTS.forEach(n=>{ const b=before[n], cap=(lvOf(b)+3)*10-1, pen=10*(EAT[n]||0), nx=Math.max(0,Math.min(b+lessonGain(n),cap)-pen); gains[n]=nx-b; GS.heroes[n]={xp:nx}; if(lvOf(nx)!==lvOf(b)) ups.push({n,from:lvOf(b),to:lvOf(nx),pen}); else if(pen) ups.push({n,from:lvOf(b),to:lvOf(nx),pen}); });
   GS.lessons[LESSON_ID]={date:LESSON_ID,before,gains,eaten:{...EAT},noise:NZSUM,wakes:WAKES};
   const ok=await gSave(); ghDraw(gains); $('#gh').classList.add('on'); $('#ghsub').textContent=`Lesson saved ✓ ${ok?'(cloud)':'(this board)'} · 10 XP = 1 level · max +2 levels per lesson`;
-  for(const u of ups){ const t=tierOf(u.to), L=$('#lvup'), dn=!!u.pen; L.style.setProperty('--tc',dn?'#ff4a3d':t.c); L.classList.toggle('down',dn); L.querySelector('small').textContent=dn?'LEVEL DOWN':'LEVEL UP'; $('#lvn').textContent=u.n; $('#lvt').textContent=dn?`The dragon took a level! −${u.pen} XP · Lv ${u.to} · ${t.n}`:`Lv ${u.from} → Lv ${u.to} · ${t.n}`; L.classList.add('on'); try{ dn?(bad(),play('roar')):(good(),burst(90)); }catch(e){} await wait(1700); L.classList.remove('on'); await wait(350); } }
+  for(const u of ups){ const t=tierOf(u.to), L=$('#lvup'), dn=!!u.pen; L.style.setProperty('--tc',dn?'#ff4a3d':t.c); L.classList.toggle('down',dn); L.querySelector('small').textContent=dn?'LEVEL DOWN':'LEVEL UP'; $('#lvn').textContent=u.n; $('#lvt').textContent=dn?`The dragon took a level! −${u.pen} XP · Lv ${u.to} · ${t.n}`:`Lv ${u.from} → Lv ${u.to} · ${t.n}`; L.classList.add('on'); try{ dn?(bad(),SND.play('roar',1,1)||play('roar')):(good(),burst(90)); }catch(e){} await wait(1700); L.classList.remove('on'); await wait(350); } }
 { const hb=document.querySelector('header.board'); hb.insertBefore($('#gbtn'),$('#nzbtn')); }
 $('#gbtn').onclick=()=>{ ghDraw(); $('#ghsub').textContent='10 XP = 1 level · max +2 levels per lesson'; $('#gh').classList.add('on'); };
 $('#ghclose').onclick=()=>$('#gh').classList.remove('on');
@@ -2363,7 +2375,7 @@ document.addEventListener('pointerdown',function __mfxWarm(){ try{ const c=windo
 /* ---------- real recorded monster sounds (CC0, OpenGameArt) ---------- */
 const REALSFX={frost:['m_frost1','m_frost2'],igolem:['m_igolem1','m_igolem2'],golem:['m_golem1','m_golem2'],ogre:['m_ogre5','m_ogre6'],echo:['m_echo1','m_echo2'],mimic:['m_mimic1','m_mimic2'],hood:['m_hood1','m_hood2'],clock:['m_clock1','m_clock2'],shape:['m_shape1','m_shape2'],troll:['m_troll1','m_troll2'],scare:['m_scare1','m_scare2'],garg:['m_garg1','m_garg2'],rust:['m_rust1','m_rust2'],brine:['m_brine1','m_brine2'],grasp:['m_grasp5','m_grasp6'],dbl:['m_dbl3','m_dbl4'],twin:['m_twin3','m_twin4'],root:['m_root5','m_root6'],raven:['m_raven1','m_raven2'],blot:['m_blot1','m_blot2'],moth:['m_moth1','m_moth2'],bats:['m_bats1','m_bats2']};
 const _sfxV='?v=2'; const _sfxPre={}; ['m_frost1','m_frost2','m_frost_hurt','m_frost_rise','m_igolem1','m_igolem2','m_igolem_hurt','m_igolem_rise','m_hit'].forEach(n=>{ try{ const a=new Audio('a/'+n+'.mp3'); a.preload='auto'; _sfxPre[n]=a; }catch(e){} });
-function realPlay(n,vol=.7,rate=1){ const sb=document.getElementById('sfx'); if(sb&&/off/i.test(sb.textContent)) return true; try{ const a=new Audio('a/'+n+'.mp3'+(/^m_(clock|shape|troll)/.test(n)?'?v=3':'')); window.__sfxKeep=(window.__sfxKeep||[]).concat(a).slice(-6); a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false; a.playbackRate=rate; a.volume=vol; a.play().catch(()=>{}); return true; }catch(e){ return false; } }
+function realPlay(n,vol=.7,rate=1){ const sb=document.getElementById('sfx'); if(sb&&/off/i.test(sb.textContent)) return true; if(SND.play(n,vol,rate)) return true; try{ const a=new Audio('a/'+n+'.mp3'+(/^m_(clock|shape|troll)/.test(n)?'?v=3':'')); window.__sfxKeep=(window.__sfxKeep||[]).concat(a).slice(-6); a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false; a.playbackRate=rate; a.volume=vol; a.play().catch(()=>{}); return true; }catch(e){ return false; } }
 const _synthMONSFX=MONSFX;
 function RISE(kind){ const n={frost:'m_frost_rise',igolem:'m_igolem_rise'}[kind]; if(!n) return false; realPlay(n,.85,1); return true; }
 MONSFX=function(kind){ const v=REALSFX[kind]; if(v){ const n=v[Math.floor(Math.random()*v.length)]; if(realPlay(n,.72,.9+Math.random()*.15)) return; } _synthMONSFX(kind); };
