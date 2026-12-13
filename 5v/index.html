@@ -2176,7 +2176,7 @@ const XKEY=NKEY+'_x'; let X={solid:{},parts:{},desc:{}};
 try{ const t=JSON.parse(localStorage.getItem(XKEY)); if(t&&t.solid) X=Object.assign(X,t); }catch(e){}
 const xSave=()=>{ try{ localStorage.setItem(XKEY,JSON.stringify(X)); }catch(e){} };
 /* the dragonling's name from the letters chapter (ch11) */
-let DNAME=''; try{ const t=JSON.parse(localStorage.getItem('nz5v_c11_trust')); if(t&&t.name) DNAME=t.name; }catch(e){}
+const DNAME='Goldie';
 function nameShow(){ $$('.dname').forEach(e=>e.textContent=DNAME||(e.classList.contains('cap')?'The dragonling':'the dragonling')); }
 /* snow */
 { const s=document.createElement('div'); s.className='snowfx'; s.innerHTML=Array.from({length:46},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*4).toFixed(1)}px;--d:${(10+Math.random()*14).toFixed(1)}s;--dl:${(-Math.random()*20).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px"></i>`).join(''); document.body.appendChild(s); }
