@@ -772,6 +772,25 @@ table.grades td,table.grades th{overflow-wrap:anywhere}
   #wakeFlash.on .wake-vignette{animation:none !important; opacity:.55 !important}
   *{transition:none !important}
 }
+
+/* compact rail: all four parties visible on a 1920x1080 board */
+.d20-box{display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:14px; text-align:left; padding:8px 14px; top:-16px}
+.d20-box .d20-num{grid-row:1 / span 2; font-size:50px; min-width:62px; text-align:center}
+.d20-box .d20-lab{margin-top:0; font-size:11.5px; letter-spacing:.24em}
+.d20-box .d20-who{font-size:16px; min-height:0; margin-top:2px}
+#partyRail{padding:12px 12px 14px; gap:8px}
+#partyCards{gap:8px}
+.party-card{padding:8px 12px}
+.party-card.turn{transform:none}
+.party-head{margin-bottom:3px; gap:6px}
+.party-name{font-size:19px}
+.party-head .item-btn{flex:0 0 auto; padding:3px 7px; font-size:12.5px; border-radius:8px}
+.mini-row{margin:2px 0; font-size:12px; gap:7px}
+.mini-row .bar{height:9px}
+.mini-row .val{font-size:13px; min-width:34px}
+.mini-row .streak-pips{gap:5px; margin-left:4px}
+.pip{width:12px; height:12px}
+.member{padding:1px 5px; font-size:17px}
 </style>
 </head>
 <body>
@@ -1185,63 +1204,47 @@ const DESCRIBE = [
 ];
 
 const BATTLES = [
-{ id:'battle1', areaId:'battle1Area', bossName:'Frost Wraith', bossSub:'Servant of the Whisper', hp:16, img:'img/frost-wraith.jpg',
+{ id:'battle1', areaId:'battle1Area', bossName:'Frost Wraith', bossSub:'Servant of the Whisper', hp:12, img:'img/frost-wraith.jpg',
   line:'"The gold... bring me the gold..."',
   summonText:'The pines go silent. Cold mist slides between the trees, and two pale eyes open in the dark. The Frost Wraith has come for the golden glow.',
   summonBtn:'Summon the Frost Wraith',
   questions:[
     {tag:'Ex. 2 · Q1', q:'Where do snow leopards live?', a:0, hint:'Think of the first line of the story.',
-     o:['High up in the mountains of central Asia','In hot deserts','In the sea','In big cities']},
-    {tag:'Ex. 2 · Q2', q:'What do snow leopards look like?', a:0, hint:'Fur, spots, tail, paws...',
-     o:['Thick fur with black spots, a long tail and big paws','Short red fur and small ears','No fur and very long legs','Green scales and wings']},
-    {tag:'Ex. 2 · Q3', q:'What keeps snow leopards warm?', a:0, hint:'It is on its body.',
-     o:['Their thick fur','A warm fire in the cave','The hot sun','Thick ice']},
+     o:['High up in the mountains of central Asia','Deep in the hot deserts of north Africa','Near the warm seas of South America','In the big busy cities of western Europe']},
+    {tag:'Ex. 2 · Q2', q:'What has a snow leopard got?', a:0, hint:'Fur, spots, tail, paws...',
+     o:['Thick fur with black spots','Short red fur with stripes','Smooth grey skin and no fur','Green scales and two wings']},
     {tag:'Ex. 2 · Q4', q:'What do snow leopards eat?', a:0, hint:'Two wild animals from the mountains.',
-     o:['Wild sheep and goats','Fish and frogs','Grass and leaves','Only birds and eggs']},
+     o:['Wild sheep and goats','Fish and small frogs','Grass and green leaves','Only birds and eggs']},
     {tag:'Ex. 2 · Q5', q:'How far can snow leopards jump?', a:0, hint:'A big number of feet.',
-     o:['Up to 50 feet','Up to 5 feet','Up to 500 feet','They cannot jump']},
-    {tag:'Ex. 2 · Q6', q:'How often do snow leopards attack humans?', a:0, hint:'Luckily for us...',
-     o:['Rarely, almost never','Every day','Every winter','Always, when they are hungry']},
+     o:['Up to 50 feet','Up to 5 feet','Up to 500 feet','Up to 15 feet']},
     {tag:'Ex. 2 · Q7', q:'How many snow leopards are there in Kazakhstan?', a:0, hint:'A small, sad number.',
-     o:['Fewer than 200','About 2,000','More than 20,000','Exactly 200']},
-    {tag:'Ex. 3 · 1', q:'They call the snow leopard a ___ because few people see one.', a:0, hint:'The name of the story!',
-     o:['ghost','tracks','prey','survive']},
+     o:['Fewer than 200','About 2,000','More than 20,000','Exactly 500']},
     {tag:'Ex. 3 · 2', q:'A snow leopard\u2019s spots help it ___ from other animals.', a:0, hint:'So nobody can see it.',
-     o:['hide','jump','attack','protect']},
-    {tag:'Ex. 3 · 3', q:'There are lots of ___ animals in the mountains.', a:0, hint:'Living in nature, not with people.',
-     o:['wild','thick','soft','long']},
+     o:['hide','jump','kill','come']},
     {tag:'Ex. 3 · 4', q:'Endangered ___ need protecting.', a:0, hint:'Snow leopards are one of these.',
-     o:['species','tracks','paws','spots']},
+     o:['species','forests','mountain','tracks']},
     {tag:'Ex. 3 · 5', q:'I ___ I see a snow leopard one day.', a:0, hint:'You want something good to happen.',
-     o:['hope','hide','survive','protect']}
+     o:['hope','hide','jump','kill']}
   ]},
-{ id:'battle2', areaId:'battle2Area', bossName:'Ice Golem', bossSub:'The Statue That Wakes', hp:16, img:'img/ice-golem.jpg',
+{ id:'battle2', areaId:'battle2Area', bossName:'Ice Golem', bossSub:'The Statue That Wakes', hp:12, img:'img/ice-golem.jpg',
   line:'"WHO... WAKES... THE STONE?"',
   summonText:'Cracks of blue light run through the ice statue. The ground shakes. The statue was never a statue.',
   summonBtn:'Wake the Ice Golem',
   questions:[
-    {tag:'Ex. 6 · Parrot', q:'A parrot has got a ___ beak.', a:0, hint:'Like a small knife.',
-     o:['sharp','long','thick','wide']},
-    {tag:'Ex. 6 · Parrot', q:'A parrot has got a ___ body.', a:0, hint:'Not big at all.',
-     o:['small','big','thick','wide']},
-    {tag:'Ex. 6 · Bear', q:'A bear has got ___ teeth.', a:0, hint:'Careful — they can bite!',
-     o:['sharp','small','thin','long']},
-    {tag:'Ex. 6 · Bear', q:'A bear has got ___ fur.', a:0, hint:'It keeps the bear warm in winter.',
-     o:['thick','thin','small','sharp']},
-    {tag:'Ex. 6 · Giraffe', q:'A giraffe has got a ___ neck.', a:0, hint:'It eats leaves from tall trees.',
-     o:['long','small','thick','sharp']},
-    {tag:'Ex. 6 · Giraffe', q:'A giraffe has got ___ legs.', a:0, hint:'The same word as its neck.',
-     o:['long','small','thick','wide']},
     {tag:'Ex. 5 · Parts', q:'Which part helps a seagull fly?', a:0, hint:'Two of them, on its sides.',
-     o:['wings','beak','legs','head']},
+     o:['wings','beak','claws','tail']},
     {tag:'Ex. 5 · Parts', q:'A goat has got ___ on its head.', a:0, hint:'Hard and curved.',
-     o:['horns','fins','scales','a beak']},
+     o:['horns','fins','scales','wings']},
     {tag:'Ex. 5 · Parts', q:'A trout has got ___ on its body.', a:0, hint:'Shiny, like small coins.',
      o:['scales','fur','feathers','horns']},
+    {tag:'Grammar · have got', q:'___ a bear got sharp teeth? — Yes, it has.', a:0, hint:'A bear = it.',
+     o:['Has','Have','Is','Does']},
+    {tag:'Grammar · have got', q:'Parrots ___ got sharp beaks.', a:0, hint:'Parrots = they.',
+     o:['have','has','are','is']},
     {tag:'Speaking · Guess', q:'"Has it got a long neck?" — "Yes, it has." "Has it got long legs?" — "Yes!" What animal is it?', a:0, hint:'The tallest animal here.',
-     o:['a giraffe','a bear','a parrot','a goat']},
-    {tag:'Speaking · Guess', q:'"Has it got wings?" — "Yes." "Has it got a beak?" — "Yes!" What animal is it?', a:0, hint:'A bird of the sea.',
-     o:['a seagull','a trout','a goat','a bear']},
+     o:['a giraffe','a parrot','a seagull','a goat']},
+    {tag:'Speaking · Guess', q:'"Has it got wings?" — "Yes." "Has it got white and grey feathers?" — "Yes!" What animal is it?', a:0, hint:'A bird of the sea.',
+     o:['a seagull','a parrot','a trout','a bear']},
     {tag:'The Ghost', q:'A snow leopard has got ___ paws for walking on snow.', a:0, hint:'Like snowshoes.',
      o:['big','small','thin','sharp']}
   ]}
@@ -1380,14 +1383,14 @@ AudioEngine.preload();
 <script>
 /* ================= STATE ================= */
 const STAGES = [
-  {id:'guild',      name:'Guild Hall',        mins:3},
+  {id:'guild',      name:'Guild Hall',        mins:2},
   {id:'prologue',   name:'Prologue',          mins:4},
-  {id:'words',      name:'Words',             mins:6},
+  {id:'words',      name:'Words',             mins:7},
   {id:'battle1',    name:'Battle 1',          mins:6},
   {id:'solidarity', name:'Solidarity',        mins:3},
-  {id:'battle2',    name:'Battle 2',          mins:6},
+  {id:'battle2',    name:'Battle 2',          mins:7},
   {id:'quill',      name:'Quill Time',        mins:8},
-  {id:'epilogue',   name:'Epilogue',          mins:2}
+  {id:'epilogue',   name:'Epilogue',          mins:3}
 ];
 const state = {
   stageIdx:0, visited:new Set([0]),
@@ -1458,7 +1461,7 @@ $('resetStageBtn').onclick = ()=>{
   if(def){ initBattle(def); toast('Battle reset. The creature waits in the mist.'); }
   else toast('Stage timer reset.');
 };
-$('resetLessonBtn').onclick = ()=>{ if(confirm('Reset the whole lesson? All points and noise will be cleared.')) location.reload(); };
+$('resetLessonBtn').onclick = ()=>{ if(confirm('Reset the whole lesson? All points and noise will be cleared.')){ RESETTING = true; try{ sessionStorage.removeItem(SAVE_KEY); }catch(e){} location.reload(); } };
 $('soundBtn').onclick = e=>{
   AudioEngine.on = !AudioEngine.on;
   if(!AudioEngine.on) AudioEngine.stopFiles();
@@ -1497,14 +1500,12 @@ function renderPartyRail(){
       <span class="shield-badge ${p.shield?'on':''}">
         <svg width="17" height="19" viewBox="0 0 24 28"><path d="M12 1 L22 5 V13 C22 20 17 25 12 27 C7 25 2 20 2 13 V5 Z" fill="#7fd4e6" stroke="#dff4fc"/></svg>SHIELD
       </span>
+      <button type="button" class="item-btn" data-potion="${pi}" ${p.potion<=0?'disabled':''} title="Potion">Potion ${p.potion}</button>
+      <button type="button" class="item-btn" data-scroll="${pi}" ${p.scroll<=0?'disabled':''} title="Scroll">Scroll ${p.scroll}</button>
     </div>
     <div class="mini-row">HP<span class="bar hp"><i style="width:${Math.max(0,p.hp)*10}%"></i></span><span class="val">${Math.max(0,p.hp)}/10</span></div>
-    <div class="mini-row">XP<span class="bar xp"><i style="width:${Math.max(0,Math.min(100,partyLessonXp(p)*2.5))}%"></i></span><span class="val">+${partyLessonXp(p)}</span></div>
-    <div class="mini-row">STREAK<span class="streak-pips">${[0,1,2].map(i=>`<span class="pip ${p.streak>i?'on':''}"></span>`).join('')}</span><span class="val">${Math.min(p.streak,3)}/3</span></div>
-    <div class="item-row">
-      <button type="button" class="item-btn" data-potion="${pi}" ${p.potion<=0?'disabled':''}>Potion x${p.potion}</button>
-      <button type="button" class="item-btn" data-scroll="${pi}" ${p.scroll<=0?'disabled':''}>Scroll x${p.scroll}</button>
-    </div>
+    <div class="mini-row">XP<span class="bar xp"><i style="width:${Math.max(0,Math.min(100,partyLessonXp(p)*2.5))}%"></i></span><span class="val">+${partyLessonXp(p)}</span>
+      <span class="streak-pips" title="Streak ${Math.min(p.streak,3)}/3">${[0,1,2].map(i=>`<span class="pip ${p.streak>i?'on':''}"></span>`).join('')}</span></div>
     ${p.members.map((m,mi)=>{
       const lvl = levelOf(newXpOf(m));
       const isSpeaker = state.speaker && state.speaker.partyIdx===pi && state.speaker.memberIdx===mi;
@@ -2140,6 +2141,52 @@ $('saveGuildBtn').onclick = ()=>{
   })();
 })();
 
+/* ================= SAVE (survives F5 until the tab is closed) ================= */
+var SAVE_KEY = 'hop-5v-ch13', RESETTING = false;
+function saveLesson(){
+  if(RESETTING) return;
+  try{
+    const battles = {};
+    Object.keys(battleState).forEach(id=>{
+      const b = battleState[id];
+      battles[id] = {summoned:b.summoned, bossHp:b.bossHp, qIdx:b.qIdx, defeated:b.defeated, finished:b.finished,
+        msg:b.msg, lineShown:b.lineShown, picked:b.picked, shown:b.shown, resolved:b.resolved, questions:b.questions.map(q=>q.opts.map(o=>o.text))};
+    });
+    sessionStorage.setItem(SAVE_KEY, JSON.stringify({state:{...state, visited:[...state.visited]}, battles}));
+  }catch(e){}
+}
+function restoreLesson(){
+  let data = null;
+  try{ data = JSON.parse(sessionStorage.getItem(SAVE_KEY) || 'null'); }catch(e){}
+  if(!data || !data.state) return 0;
+  try{
+    const st = data.state;
+    Object.keys(st).forEach(k=>{ if(k!=='parties' && k!=='visited') state[k] = st[k]; });
+    state.visited = new Set(st.visited || [0]);
+    (st.parties||[]).forEach((sp,pi)=>{
+      const p = state.parties[pi]; if(!p || sp.name!==p.name) return;
+      Object.keys(sp).forEach(k=>{ if(k!=='members') p[k] = sp[k]; });
+      sp.members.forEach((sm,mi)=>{ const m = p.members[mi]; if(m && m.name===sm.name) Object.assign(m, sm); });
+    });
+    Object.keys(data.battles||{}).forEach(id=>{
+      const b = battleState[id], sb = data.battles[id]; if(!b) return;
+      ['summoned','bossHp','qIdx','defeated','finished','msg','lineShown','picked','shown','resolved'].forEach(k=>{ if(sb[k]!==undefined) b[k] = sb[k]; });
+      if(sb.questions && sb.questions.length===b.questions.length){
+        b.questions.forEach((q,qi)=>{
+          const order = sb.questions[qi];
+          if(order && order.length===q.opts.length) q.opts = order.map(t=> q.opts.find(o=>o.text===t) || q.opts[0]);
+        });
+      }
+      renderBattle(b.def);
+    });
+    if(state.speaker){
+      const sp = state.parties[state.speaker.partyIdx], sm = sp && sp.members[state.speaker.memberIdx];
+      if(sm) $('d20Who').innerHTML = 'Speaker: <b>' + sm.name + '</b> (' + sp.name + ')'; else state.speaker = null;
+    }
+    return Math.max(0, Math.min(STAGES.length-1, st.stageIdx||0));
+  }catch(e){ return 0; }
+}
+
 /* ================= INIT ================= */
 renderLeaderboard();
 renderCheckGrid();
@@ -2148,9 +2195,15 @@ renderParts(0);
 renderDescribe();
 renderSolidarity();
 BATTLES.forEach(initBattle);
+const startStage = restoreLesson();
+renderLeaderboard();
+renderCheckGrid();
+renderSolidarity();
 renderPartyRail();
 drawNoise();
-goStage(0, true);
+goStage(startStage, true);
+setInterval(saveLesson, 1500);
+addEventListener('pagehide', saveLesson);
 </script>
 </body>
 </html>
