@@ -377,14 +377,14 @@ tr.abs td{opacity:.5}
 /* ---- Dragon noise meter ---- */
 .nzav{position:relative;width:3rem;height:3rem;border-radius:50%;flex:none;border:2px solid #5a2a24;overflow:visible;transition:border-color .4s,box-shadow .4s}
 .nzav i{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;transition:opacity .6s,filter .6s}
-.nzav i.s{background-image:url(img/dr_sleep.jpg)}.nzav i.w{background-image:url(img/dr_wake.jpg);opacity:0}.nzav i.a{background-image:url(img/dr_awake.jpg);opacity:0}
+.nzav i.s{background-image:url(img/dr_sleep.webp)}.nzav i.w{background-image:url(img/dr_wake.webp);opacity:0}.nzav i.a{background-image:url(img/dr_awake.webp);opacity:0}
 .nzav .zz{position:absolute;right:-.5rem;top:-.7rem;font-family:var(--f-display);color:#bcd3ff;font-size:.9rem;text-shadow:0 0 6px #6aa0ff;transition:opacity .5s;animation:zz 2.4s ease-in-out infinite;pointer-events:none}
 .nzav .zz small{font-size:.7em;margin-left:.05em;position:relative;top:-.4em}.nzav .zz small+small{font-size:.55em;top:-.9em}
 @keyframes zz{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
 .nzbtn.warm .nzav{border-color:#d9ab2c;box-shadow:0 0 12px rgba(217,171,44,.5)}
 .nzbtn.hot .nzav{border-color:#ff2a10;box-shadow:0 0 18px #ff3b1f;animation:avshake .35s infinite}
 @keyframes avshake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.drg .drgimg{position:absolute;inset:0;background:url(img/dragon.jpg) center/cover no-repeat;transform:scale(1.25);opacity:0;filter:brightness(.4)}
+.drg .drgimg{position:absolute;inset:0;background:url(img/dragon.webp) center/cover no-repeat;transform:scale(1.25);opacity:0;filter:brightness(.4)}
 .drg.on .drgimg{animation:drgin 1.4s cubic-bezier(.2,.9,.3,1) forwards}
 .drg .drgfire{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,rgba(255,80,20,.35),transparent 45%),linear-gradient(to bottom,transparent 35%,rgba(8,2,2,.92) 78%);pointer-events:none}
 .drg h2,.drg .res,.drg .close{position:relative;z-index:2}
@@ -444,7 +444,7 @@ tr.abs td{opacity:.5}
 .ghbox h2{font-family:var(--f-display);margin:0;color:var(--accent);font-size:1.8rem}
 .ghsub{color:var(--muted);margin:.15rem 0 .8rem}
 .ghwrath{display:flex;gap:1rem;align-items:center;background:linear-gradient(90deg,rgba(120,20,10,.35),rgba(20,8,8,.2));border:1px solid #5a2a24;border-radius:12px;padding:.6rem .9rem;margin-bottom:.8rem}
-.ghwrath .wav{width:3.6rem;height:3.6rem;border-radius:50%;flex:none;background:url(img/dr_wake.jpg) center/cover;border:2px solid #ff3b1f;box-shadow:0 0 16px rgba(255,59,31,.5)}
+.ghwrath .wav{width:3.6rem;height:3.6rem;border-radius:50%;flex:none;background:url(img/dr_wake.webp) center/cover;border:2px solid #ff3b1f;box-shadow:0 0 16px rgba(255,59,31,.5)}
 .ghwrath .wtx{flex:1}.ghwrath b{font-family:var(--f-display);color:#ff8a6a;font-size:1.25rem;display:block}.ghwrath span{color:var(--muted);font-size:.88rem}
 .ghwrath .wbar{height:.5rem;background:#2b1d1f;border-radius:99px;overflow:hidden;margin-top:.35rem}.ghwrath .wbar i{display:block;height:100%;background:linear-gradient(90deg,#d9ab2c,#ff2a10)}
 .ghlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.5rem}
@@ -1576,7 +1576,7 @@ body{background:radial-gradient(900px 600px at 0% 0%,rgba(63,195,230,.12),transp
 body{background:radial-gradient(1000px 600px at 10% 0%,rgba(120,200,255,.13),transparent 60%),radial-gradient(900px 700px at 100% 100%,rgba(170,120,255,.10),transparent 60%),var(--bg)}
 .bigt{color:#eaf8ff;text-shadow:0 0 30px rgba(120,210,255,.55),0 2px 0 #000}
 
-.scene img[src="img/snow-leopard.jpg"]{object-position:70% 40%}
+.scene img[src="img/snow-leopard.webp"]{object-position:70% 40%}
 /* words */
 .wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
 .wc{position:relative;text-align:left;border:1.5px solid #2f3e62;background:linear-gradient(160deg,#0f1a2e,#0b1322);border-radius:8px;padding:.5rem .6rem;color:var(--ink);min-height:3.1rem;overflow:hidden;animation:wcin .5s both;animation-delay:calc(var(--i)*25ms);transition:border-color .3s,transform .2s}
@@ -1684,7 +1684,7 @@ body{background:radial-gradient(1000px 600px at 10% 0%,rgba(120,200,255,.13),tra
 <!-- 1 -->
 <section class="stage" data-title="Prologue" data-min="3">
   <div class="split">
-    <div class="scene"><img src="img/snow-leopard.jpg" alt="A snow leopard on a snowy rock at night"><div class="over">
+    <div class="scene"><img src="img/snow-leopard.webp" alt="A snow leopard on a snowy rock at night"><div class="over">
       <div class="eyebrow"><b>Chapter 13</b> Monday, the fourteenth of December</div>
       <h2 class="bigt">The Ghost of the Mountains</h2>
       <div class="narr"><span class="txt">At first light the Keepers follow the tracks up the mountain: small dragon footprints… and next to them, big, soft, round paw prints. High up, by a dark cave, two pale eyes watch them. A snow leopard! Behind her, a <b>small golden glow</b>. And on the cold wind, a thin whisper: “Bring me the gold pieces…”</span></div>
@@ -1779,7 +1779,7 @@ body{background:radial-gradient(1000px 600px at 10% 0%,rgba(120,200,255,.13),tra
       <div class="pchips" id="pchips"></div>
       <div class="psent" id="psent">Choose an animal, then tap its parts.</div>
       <div class="statue">
-        <img src="img/ice-golem-statue.jpg" alt="A huge statue of grey stone and ice by the cave">
+        <img src="img/ice-golem-statue.webp" alt="A huge statue of grey stone and ice by the cave">
         <div><h3>The statue by the cave</h3><p>A statue of stone and ice. It has got <b>thick arms</b>, <b>big hands</b>, <b>a small head</b> with <b>two horns</b> and <b>big feet</b>. The Keepers laugh: statues can’t move… can they?</p></div>
       </div>
     </div>
@@ -1804,7 +1804,7 @@ body{background:radial-gradient(1000px 600px at 10% 0%,rgba(120,200,255,.13),tra
     <div>
       <div class="eyebrow"><b>Listening</b> Ex. 7 · p. 87 · Listen and complete the fact file</div>
       <div class="ffile">
-        <img src="img/bald-eagle.jpg" alt="A bald eagle with open wings on a snowy rock">
+        <img src="img/bald-eagle.webp" alt="A bald eagle with open wings on a snowy rock">
         <div class="ffl">
           <h3>Fact file: the bald eagle</h3>
           <div><b>Colour:</b> brown and <button class="ffg">1<i>white</i></button></div>
@@ -1834,7 +1834,7 @@ body{background:radial-gradient(1000px 600px at 10% 0%,rgba(120,200,255,.13),tra
       <div class="twist snowt">
         <div class="narr"><span class="txt">The golem is a statue again. The snow leopard looks at the Keepers… and steps aside. In the cave sits <b class="dname">the dragonling</b>. He is cold and tired. The black pearl lies in the snow, and here, in the cold, its whisper is very weak.</span></div>
         <button class="btn" id="doorBtn">Go into the cave</button>
-        <img class="snowimg" id="snowimg" src="img/dragon-boy.jpg" alt="The little golden dragon sits in the snow next to a black pearl">
+        <img class="snowimg" id="snowimg" src="img/dragon-boy.webp" alt="The little golden dragon sits in the snow next to a black pearl">
         <div class="narr snowtxt"><span class="txt"><b class="dname cap">The dragonling</b> looks up: “I am scared of my friend. It talks and talks in my head…” Far below, under the ice, something <b>pink</b> moves in a dark river. And Sir Ferro’s boat is coming up the river through the snow…</span></div>
       </div>
       <div class="clues" id="clues">
@@ -2199,7 +2199,7 @@ const PARTS=[['Trout','a fish of cold rivers',[['eyes','A trout has got big eyes
 let PA=0;
 function partsDraw(){ const t=$('#ptabs'); t.innerHTML=PARTS.map((a,i)=>`<button class="${i===PA?'on':''}" data-i="${i}">${a[0]}<small>${a[1]}</small></button>`).join(''); t.querySelectorAll('button').forEach(b=>b.onclick=()=>{ PA=+b.dataset.i; tick(); $('#psent').textContent='Tap its parts.'; partsDraw(); });
   const c=$('#pchips'); c.innerHTML=''; PARTS[PA][2].forEach(([w,s],k)=>{ const key=PA+'_'+k; const b=document.createElement('button'); b.className=X.parts[key]?'on':''; b.textContent=w; b.onclick=()=>{ X.parts[key]=1; xSave(); b.classList.add('on'); const p=$('#psent'); p.textContent=s; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); good(); }; c.appendChild(b); }); }
-const DESC=[['Parrot','img/parrot.jpg','center 25%',[['a','sharp','beak'],['a','small','body'],['','sharp','claws'],['a','long','tail']]],['Bear','img/bear.jpg','center 30%',[['a','big','mouth'],['a','small','nose'],['','small','ears'],['','sharp','teeth'],['','thick','fur']]],['Giraffe','img/giraffe.jpg','center 20%',[['a','long','neck'],['a','thin','tail'],['a','small','head'],['','long','legs']]]];
+const DESC=[['Parrot','img/parrot.webp','center 25%',[['a','sharp','beak'],['a','small','body'],['','sharp','claws'],['a','long','tail']]],['Bear','img/bear.webp','center 30%',[['a','big','mouth'],['a','small','nose'],['','small','ears'],['','sharp','teeth'],['','thick','fur']]],['Giraffe','img/giraffe.webp','center 20%',[['a','long','neck'],['a','thin','tail'],['a','small','head'],['','long','legs']]]];
 function descDraw(){ const g=$('#descs'); g.innerHTML=''; DESC.forEach(([n,img,pos,ls],i)=>{ const d=document.createElement('div'); d.className='dc'; d.innerHTML=`<div class="dci" style="background-image:url(${img});background-position:${pos}"><b>${n}</b></div><ul>${ls.map((l,k)=>`<li><button class="${X.desc[i+'_'+k]?'on':''}" data-k="${k}">It has got ${l[0]} <span>${l[1]}</span> ${l[2]}.</button></li>`).join('')}</ul>`;
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ X.desc[i+'_'+b.dataset.k]=1; xSave(); b.classList.add('on'); good(); }); g.appendChild(d); }); }
 onReset(5,()=>{ X.parts={}; X.desc={}; xSave(); PA=0; partsDraw(); descDraw(); $('#psent').textContent='Choose an animal, then tap its parts.'; });
@@ -2232,6 +2232,8 @@ function nzDraw(){ const t=nzTotal(), pc=Math.min(100,t/NZMAX*100); $('#nzn').te
   const g=$('#nzgrid'); g.innerHTML=''; P.forEach((p,i)=>{ const d=document.createElement('div'); d.className='nzp'; d.style.setProperty('--c',p.c); d.innerHTML=`<h3>${p.n}<span>${nzParty(i)||''}</span></h3>`+p.members.map(m=>{ const v=NZ[m]||0; return `<button data-n="${m}" class="${v>=3?'l3':v===2?'l2':v===1?'l1':''}"><span>${m}${EAT[m]?' ✦':''}</span><b>${v?'+'+v:''}</b></button>`; }).join(''); g.appendChild(d); });
   g.querySelectorAll('button').forEach(x=>x.onclick=()=>nzAdd(x.dataset.n)); }
 
+/* ---------- warm up every picture at start, so stages and monsters appear at once ---------- */
+window.__imgs=['snow-leopard','dragon','dr_sleep','dr_wake','dr_awake','frost-wraith','ice-golem','ice-golem-statue','parrot','bear','giraffe','bald-eagle','dragon-boy','bg-forest','bg-mountains'].map(n=>{ const i=new Image(); i.decoding='async'; i.src='img/'+n+'.webp'; return i; });
 /* ---------- low-latency sound: every file decoded once into memory (WebAudio) ---------- */
 const SND=(()=>{ const buf={}, pend={}; let lastRoar=null;
  const ctx=()=>{ let c=window.__mfxAC; if(!c){ try{ c=window.__mfxAC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } return c; };
@@ -2382,28 +2384,28 @@ MONSFX=function(kind){ const v=REALSFX[kind]; if(v){ const n=v[Math.floor(Math.r
 
 /* ---------- realistic animated monster portraits ---------- */
 function monArt(kind){ return ({
-  echo:{img:'img/m_echo.jpg',eyes:null,ec:'#bfefff',mote:'#cfeaff'},
-  mimic:{img:'img/m_mimic.jpg',eyes:[[.47,.142],[.578,.142]],ew:6,ec:'#ffc21a',mote:'#ffcf7a'},
-  hood:{img:'img/m_hood.jpg',eyes:[[.468,.158],[.518,.158]],ew:3.2,ec:'#ff6a12',mote:'#ff7a1a'},
-  golem:{img:'img/m_golem.jpg',eyes:null,ec:'#ff8a2a',mote:'#ffb36b'},
-  ogre:{img:'img/m_ogre.jpg',eyes:null,ec:'#9fe06a',mote:'#ffd27a'},
-  clock:{img:'img/m_sentinel.jpg',eyes:null,ec:'#ffb347',mote:'#ffc46b'},
-  shape:{img:'img/m_faceless.jpg',eyes:null,ec:'#b98cff',mote:'#9ff0c0'},
-  troll:{img:'img/m_troll.jpg',eyes:null,ec:'#ff4a2a',mote:'#ffb36b'},
-  scare:{img:'img/m_scare.jpg',eyes:null,ec:'#ffb347',mote:'#ffd27a'},
-  garg:{img:'img/m_garg.jpg',eyes:null,ec:'#9fd0ff',mote:'#cfe6ff'},
-  rust:{img:'img/m_rust.jpg',eyes:null,ec:'#ff8a3a',mote:'#ff9a4a'},
-  brine:{img:'img/m_brine.jpg',eyes:null,ec:'#6fe0d0',mote:'#9ff0e0'},
+  echo:{img:'img/m_echo.webp',eyes:null,ec:'#bfefff',mote:'#cfeaff'},
+  mimic:{img:'img/m_mimic.webp',eyes:[[.47,.142],[.578,.142]],ew:6,ec:'#ffc21a',mote:'#ffcf7a'},
+  hood:{img:'img/m_hood.webp',eyes:[[.468,.158],[.518,.158]],ew:3.2,ec:'#ff6a12',mote:'#ff7a1a'},
+  golem:{img:'img/m_golem.webp',eyes:null,ec:'#ff8a2a',mote:'#ffb36b'},
+  ogre:{img:'img/m_ogre.webp',eyes:null,ec:'#9fe06a',mote:'#ffd27a'},
+  clock:{img:'img/m_sentinel.webp',eyes:null,ec:'#ffb347',mote:'#ffc46b'},
+  shape:{img:'img/m_faceless.webp',eyes:null,ec:'#b98cff',mote:'#9ff0c0'},
+  troll:{img:'img/m_troll.webp',eyes:null,ec:'#ff4a2a',mote:'#ffb36b'},
+  scare:{img:'img/m_scare.webp',eyes:null,ec:'#ffb347',mote:'#ffd27a'},
+  garg:{img:'img/m_garg.webp',eyes:null,ec:'#9fd0ff',mote:'#cfe6ff'},
+  rust:{img:'img/m_rust.webp',eyes:null,ec:'#ff8a3a',mote:'#ff9a4a'},
+  brine:{img:'img/m_brine.webp',eyes:null,ec:'#6fe0d0',mote:'#9ff0e0'},
   grasp:{img:'img/m_grasp2.jpg',eyes:null,ec:'#e8c46a',mote:'#ffe2a8'},
-  dbl:{img:'img/m_dbl.jpg',eyes:null,ec:'#a98cff',mote:'#d8ccff'},
-  twin:{img:'img/m_twin.jpg',eyes:null,ec:'#c78bff',mote:'#e0c8ff'},
-  raven:{img:'img/m_raven.jpg',eyes:null,ec:'#ffb23a',mote:'#f3e3c2'},
-  blot:{img:'img/m_blot.jpg',eyes:null,ec:'#4fe0d0',mote:'#9ff6ea'},
-  root:{img:'img/m_root.jpg',eyes:null,ec:'#ffb347',mote:'#d8ff9a'},
-  moth:{img:'img/m_moth.jpg',eyes:null,ec:'#f2e08a',mote:'#e8e0cc'},
-  bats:{img:'img/m_bats.jpg',eyes:null,ec:'#b98cff',mote:'#c9a6ff'},
-  frost:{img:'img/frost-wraith.jpg',eyes:null,ec:'#9fd8ff',mote:'#dff3ff'},
-  igolem:{img:'img/ice-golem.jpg',eyes:null,ec:'#5fc8ff',mote:'#9fe3ff'}
+  dbl:{img:'img/m_dbl.webp',eyes:null,ec:'#a98cff',mote:'#d8ccff'},
+  twin:{img:'img/m_twin.webp',eyes:null,ec:'#c78bff',mote:'#e0c8ff'},
+  raven:{img:'img/m_raven.webp',eyes:null,ec:'#ffb23a',mote:'#f3e3c2'},
+  blot:{img:'img/m_blot.webp',eyes:null,ec:'#4fe0d0',mote:'#9ff6ea'},
+  root:{img:'img/m_root.webp',eyes:null,ec:'#ffb347',mote:'#d8ff9a'},
+  moth:{img:'img/m_moth.webp',eyes:null,ec:'#f2e08a',mote:'#e8e0cc'},
+  bats:{img:'img/m_bats.webp',eyes:null,ec:'#b98cff',mote:'#c9a6ff'},
+  frost:{img:'img/frost-wraith.webp',eyes:null,ec:'#9fd8ff',mote:'#dff3ff'},
+  igolem:{img:'img/ice-golem.webp',eyes:null,ec:'#5fc8ff',mote:'#9fe3ff'}
  })[kind]; }
 function monSvg(m){ const a=monArt(m.kind); if(!a) return _monSvgOld(m);
   const ey=false&&a.eyes?`<div class="eyes" style="--ec:${a.ec}">${a.eyes.map(e=>`<i style="left:${e[0]*100}%;top:${e[1]*100}%;width:${a.ew||7}%;height:${(a.ew||7)*.45}%"></i>`).join('')}</div>`:'';
@@ -2415,7 +2417,7 @@ function monSvg(m){ const a=monArt(m.kind); if(!a) return _monSvgOld(m);
     d.innerHTML=`<svg width="0" height="0"><filter id="mwave" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="9s" values="0.012 0.03;0.016 0.045;0.012 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="7"/></filter><filter id="mwave2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" seed="7"><animate attributeName="baseFrequency" dur="3s" values="0.02 0.05;0.03 0.08;0.02 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>`;
     document.body.appendChild(d); }
   const imgs={}; const getImg=src=>{ if(!imgs[src]){ const i=new Image(); i.src=src; imgs[src]=i; } return imgs[src]; };
-  ['img/frost-wraith.jpg','img/ice-golem.jpg'].forEach(getImg);
+  ['img/frost-wraith.webp','img/ice-golem.webp'].forEach(getImg);
   const S=new Map();
   function setup(art){ if(S.has(art)) return S.get(art); const cv=art.querySelector('canvas'); const st={art,cv,ctx:cv.getContext('2d'),motes:[],dust:[],a:monArt(art.dataset.k)}; S.set(art,st); return st; }
   function size(st){ const r=st.cv.getBoundingClientRect(); const dpr=Math.min(2,window.devicePixelRatio||1); const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr); if(w&&(st.cv.width!==w||st.cv.height!==h)){ st.cv.width=w; st.cv.height=h; } return w>0; }
